@@ -43,6 +43,10 @@ TARGET_UUIDS = {
             "TestBottlesVerse/a_typical_verse",
             "TestEntireSong",
         ],
+        "required_comment_tokens": [
+            "TestBottlesVerse/a_typical_verse",
+            "TestEntireSong",
+        ],
     },
     "77299ca6-545e-4217-a9cc-606b342e0187": {
         "canonical_description": "last generic verse",
@@ -62,6 +66,9 @@ TARGET_UUIDS = {
         "expected_subtests": [
             "TestBottlesVerse/another_typical_verse",
         ],
+        "required_comment_tokens": [
+            "TestBottlesVerse/another_typical_verse",
+        ],
     },
     "102cbca0-b197-40fd-b548-e99609b06428": {
         "canonical_description": "verse with 2 bottles",
@@ -79,6 +86,9 @@ TARGET_UUIDS = {
             "to output singular '1 bottle' on the second line instead of '1 bottles'."
         ),
         "expected_subtests": [
+            "TestBottlesVerse/verse_2",
+        ],
+        "required_comment_tokens": [
             "TestBottlesVerse/verse_2",
         ],
     },
@@ -147,11 +157,25 @@ def check_tests_toml(tests_toml_path: Path, assertions: list[dict]) -> dict:
         meta = entries.get(uuid)
         desc = meta.get("description") if isinstance(meta, dict) else None
         included = isinstance(meta, dict) and meta.get("include") is not False
+        comment = meta.get("comment") if isinstance(meta, dict) else None
+        has_comment_tokens = isinstance(comment, str) and all(
+            tok in comment for tok in spec["required_comment_tokens"]
+        )
         assertions.append({
             "name": f"tests_toml_uuid_{uuid}",
-            "expected": {"present": True, "included": True, "description": spec["canonical_description"]},
-            "actual": {"present": meta is not None, "included": included, "description": desc},
-            "passed": meta is not None and included and desc == spec["canonical_description"],
+            "expected": {
+                "present": True,
+                "included": True,
+                "description": spec["canonical_description"],
+                "has_test_comment": True,
+            },
+            "actual": {
+                "present": meta is not None,
+                "included": included,
+                "description": desc,
+                "has_test_comment": has_comment_tokens,
+            },
+            "passed": meta is not None and included and desc == spec["canonical_description"] and has_comment_tokens,
         })
 
     return {
@@ -220,49 +244,29 @@ def check_rationales(
     return rationales_report
 
 
-def check_optional_canonical_cache(assertions: list[dict]) -> dict:
-    """Cross-check cached configlet canonical-data.json when present on host."""
-    cache_path = (
-        Path.home()
-        / "Library/Caches/exercism/configlet/problem-specifications/exercises/beer-song/canonical-data.json"
-    )
-    if not cache_path.exists():
-        return {"present": False, "path": str(cache_path)}
+def check_maintenance_doc(doc_path: Path, assertions: list[dict]) -> dict:
+    """Verify docs/maintenance/beer-song.md documents each target UUID and Go test."""
+    exists = doc_path.is_file()
+    assertions.append({
+        "name": "maintenance_doc_exists",
+        "expected": True,
+        "actual": exists,
+        "passed": exists,
+    })
 
-    canonical = json.loads(cache_path.read_text(encoding="utf-8"))
-    flat_cases: dict[str, dict] = {}
-
-    def walk(nodes: list[dict]) -> None:
-        for node in nodes:
-            if "uuid" in node:
-                flat_cases[node["uuid"]] = node
-            if "cases" in node:
-                walk(node["cases"])
-
-    walk(canonical.get("cases", []))
-
+    doc_text = doc_path.read_text(encoding="utf-8") if exists else ""
     for uuid, spec in TARGET_UUIDS.items():
-        node = flat_cases.get(uuid)
-        expected_joined = spec["expected_verse_lines"]
-        actual_joined = "\n".join(node.get("expected", [])) if node else None
-        ok = (
-            node is not None
-            and node.get("description") == spec["canonical_description"]
-            and node.get("input") == spec["canonical_input"]
-            and actual_joined == expected_joined
+        has_mapping = uuid in doc_text and all(
+            tok in doc_text for tok in spec["required_comment_tokens"]
         )
         assertions.append({
-            "name": f"canonical_cache_{uuid}",
-            "expected": {"description": spec["canonical_description"], "input": spec["canonical_input"]},
-            "actual": {"description": node.get("description") if node else None, "input": node.get("input") if node else None},
-            "passed": ok,
+            "name": f"maintenance_doc_maps_{uuid}",
+            "expected": True,
+            "actual": has_mapping,
+            "passed": has_mapping,
         })
 
-    return {
-        "present": True,
-        "path": str(cache_path),
-        "total_canonical_cases": len(flat_cases),
-    }
+    return {"path": "docs/maintenance/beer-song.md", "exists": exists}
 
 
 def run_temp_go_tests(
@@ -289,6 +293,21 @@ def run_temp_go_tests(
             "expected": True,
             "actual": copied_dotfiles_ok,
             "passed": copied_dotfiles_ok,
+        })
+
+        stub_proc = run_cmd(["go", "test", "-count=1", "./..."], scratch_dir)
+        stub_combined = stub_proc.stdout + stub_proc.stderr
+        assertions.append({
+            "name": "stub_unmodified_exits_nonzero",
+            "expected": True,
+            "actual": stub_proc.returncode != 0,
+            "passed": stub_proc.returncode != 0,
+        })
+        assertions.append({
+            "name": "stub_unmodified_reports_unimplemented",
+            "expected": True,
+            "actual": "Please implement the" in stub_combined,
+            "passed": "Please implement the" in stub_combined,
         })
 
         shutil.copyfile(scratch_example, scratch_solution)
@@ -371,6 +390,9 @@ def run_temp_go_tests(
                 })
 
         return {
+            "stub_command": "go test -count=1 ./...",
+            "stub_returncode": stub_proc.returncode,
+            "stub_panic_detected": "Please implement the" in stub_combined,
             "plain_command": "go test -count=1 ./...",
             "plain_returncode": plain_proc.returncode,
             "plain_stdout": plain_proc.stdout.strip(),
@@ -414,7 +436,7 @@ def main() -> int:
     test_text = (exercise_dir / test_rel).read_text(encoding="utf-8")
     example_text = (exercise_dir / example_rel).read_text(encoding="utf-8")
     rationales = check_rationales(instructions_text, test_text, example_text, exercise_dir, assertions)
-    canonical_cache = check_optional_canonical_cache(assertions)
+    maintenance_doc = check_maintenance_doc(repo_root / "docs" / "maintenance" / "beer-song.md", assertions)
 
     go_test_result = run_temp_go_tests(exercise_dir, solution_rel, test_rel, example_rel, assertions)
 
@@ -427,10 +449,21 @@ def main() -> int:
         "passed": working_tree_unchanged,
     })
 
-    git_diff_proc = run_cmd(["git", "status", "--porcelain", "--", "exercises/practice/beer-song"], repo_root)
+    git_diff_proc = run_cmd(
+        [
+            "git",
+            "status",
+            "--porcelain",
+            "--",
+            "exercises/practice/beer-song/beer_song.go",
+            "exercises/practice/beer-song/beer_song_test.go",
+            "exercises/practice/beer-song/.meta/example.go",
+        ],
+        repo_root,
+    )
     git_clean = git_diff_proc.returncode == 0 and git_diff_proc.stdout.strip() == ""
     assertions.append({
-        "name": "git_exercise_dir_clean",
+        "name": "git_learner_and_reference_files_clean",
         "expected": "",
         "actual": git_diff_proc.stdout.strip(),
         "passed": git_clean,
@@ -446,13 +479,14 @@ def main() -> int:
         "inputs": {
             "exercise_dir": "exercises/practice/beer-song",
             "config_json": "exercises/practice/beer-song/.meta/config.json",
+            "tests_toml": "exercises/practice/beer-song/.meta/tests.toml",
+            "maintenance_doc": maintenance_doc,
             "resolved_paths": {
                 "solution": solution_rel,
                 "test": test_rel,
                 "example": example_rel,
             },
             "selected_uuids": list(TARGET_UUIDS.keys()),
-            "canonical_cache": canonical_cache,
         },
         "expected_vs_actual": {
             "tests_toml": {

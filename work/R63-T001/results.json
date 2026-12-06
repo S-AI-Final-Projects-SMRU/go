@@ -5,6 +5,11 @@
   "inputs": {
     "exercise_dir": "exercises/practice/beer-song",
     "config_json": "exercises/practice/beer-song/.meta/config.json",
+    "tests_toml": "exercises/practice/beer-song/.meta/tests.toml",
+    "maintenance_doc": {
+      "path": "docs/maintenance/beer-song.md",
+      "exists": true
+    },
     "resolved_paths": {
       "solution": "beer_song.go",
       "test": "beer_song_test.go",
@@ -14,12 +19,7 @@
       "5a02fd08-d336-4607-8006-246fe6fa9fb0",
       "77299ca6-545e-4217-a9cc-606b342e0187",
       "102cbca0-b197-40fd-b548-e99609b06428"
-    ],
-    "canonical_cache": {
-      "present": true,
-      "path": "/Users/sabbir219/Library/Caches/exercism/configlet/problem-specifications/exercises/beer-song/canonical-data.json",
-      "total_canonical_cases": 8
-    }
+    ]
   },
   "expected_vs_actual": {
     "tests_toml": {
@@ -39,9 +39,12 @@
       ]
     },
     "go_test": {
+      "stub_command": "go test -count=1 ./...",
+      "stub_returncode": 1,
+      "stub_panic_detected": true,
       "plain_command": "go test -count=1 ./...",
       "plain_returncode": 0,
-      "plain_stdout": "ok  \tbeer\t0.472s",
+      "plain_stdout": "ok  \tbeer\t0.368s",
       "plain_stderr": "",
       "json_command": "go test -json -count=1 ./...",
       "json_returncode": 0,
@@ -67,8 +70,8 @@
       "skipped_tests": []
     },
     "assertions_summary": {
-      "total": 37,
-      "passed": 37,
+      "total": 40,
+      "passed": 40,
       "failed": 0
     },
     "assertions": [
@@ -107,12 +110,14 @@
         "expected": {
           "present": true,
           "included": true,
-          "description": "first generic verse"
+          "description": "first generic verse",
+          "has_test_comment": true
         },
         "actual": {
           "present": true,
           "included": true,
-          "description": "first generic verse"
+          "description": "first generic verse",
+          "has_test_comment": true
         },
         "passed": true
       },
@@ -121,12 +126,14 @@
         "expected": {
           "present": true,
           "included": true,
-          "description": "last generic verse"
+          "description": "last generic verse",
+          "has_test_comment": true
         },
         "actual": {
           "present": true,
           "included": true,
-          "description": "last generic verse"
+          "description": "last generic verse",
+          "has_test_comment": true
         },
         "passed": true
       },
@@ -135,12 +142,14 @@
         "expected": {
           "present": true,
           "included": true,
-          "description": "verse with 2 bottles"
+          "description": "verse with 2 bottles",
+          "has_test_comment": true
         },
         "actual": {
           "present": true,
           "included": true,
-          "description": "verse with 2 bottles"
+          "description": "verse with 2 bottles",
+          "has_test_comment": true
         },
         "passed": true
       },
@@ -217,61 +226,43 @@
         "passed": true
       },
       {
-        "name": "canonical_cache_5a02fd08-d336-4607-8006-246fe6fa9fb0",
-        "expected": {
-          "description": "first generic verse",
-          "input": {
-            "startBottles": 99,
-            "takeDown": 1
-          }
-        },
-        "actual": {
-          "description": "first generic verse",
-          "input": {
-            "startBottles": 99,
-            "takeDown": 1
-          }
-        },
+        "name": "maintenance_doc_exists",
+        "expected": true,
+        "actual": true,
         "passed": true
       },
       {
-        "name": "canonical_cache_77299ca6-545e-4217-a9cc-606b342e0187",
-        "expected": {
-          "description": "last generic verse",
-          "input": {
-            "startBottles": 3,
-            "takeDown": 1
-          }
-        },
-        "actual": {
-          "description": "last generic verse",
-          "input": {
-            "startBottles": 3,
-            "takeDown": 1
-          }
-        },
+        "name": "maintenance_doc_maps_5a02fd08-d336-4607-8006-246fe6fa9fb0",
+        "expected": true,
+        "actual": true,
         "passed": true
       },
       {
-        "name": "canonical_cache_102cbca0-b197-40fd-b548-e99609b06428",
-        "expected": {
-          "description": "verse with 2 bottles",
-          "input": {
-            "startBottles": 2,
-            "takeDown": 1
-          }
-        },
-        "actual": {
-          "description": "verse with 2 bottles",
-          "input": {
-            "startBottles": 2,
-            "takeDown": 1
-          }
-        },
+        "name": "maintenance_doc_maps_77299ca6-545e-4217-a9cc-606b342e0187",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_maps_102cbca0-b197-40fd-b548-e99609b06428",
+        "expected": true,
+        "actual": true,
         "passed": true
       },
       {
         "name": "scratch_copy_includes_dotfiles",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_exits_nonzero",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_reports_unimplemented",
         "expected": true,
         "actual": true,
         "passed": true
@@ -355,7 +346,7 @@
         "passed": true
       },
       {
-        "name": "git_exercise_dir_clean",
+        "name": "git_learner_and_reference_files_clean",
         "expected": "",
         "actual": "",
         "passed": true
@@ -415,7 +406,7 @@
     "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
     "go": "go version go1.27.4 darwin/arm64",
     "git_branch": "R63-T001",
-    "git_commit": "b66acde9076a566bd65fd004637432b939f09915",
+    "git_commit": "705305e983dbb26b16dbf26c34b3da20949dda75",
     "configlet": "4.0.3"
   }
 }
