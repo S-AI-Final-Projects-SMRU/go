@@ -1,0 +1,303 @@
+{
+  "task": "R63-T002",
+  "exercise": "relative-distance",
+  "status": "pass",
+  "inputs": {
+    "exercise_dir": "exercises/practice/relative-distance",
+    "config_json": "exercises/practice/relative-distance/.meta/config.json",
+    "tests_toml": "exercises/practice/relative-distance/.meta/tests.toml",
+    "gen_go": "exercises/practice/relative-distance/.meta/gen.go",
+    "canonical_input_snapshot": "work/R63-T002/inputs/canonical-data.json",
+    "maintenance_doc": {
+      "path": "docs/maintenance/relative-distance.md",
+      "exists": true
+    },
+    "resolved_paths": {
+      "solution": "relative_distance.go",
+      "test": [
+        "relative_distance_test.go",
+        "cases_test.go"
+      ],
+      "example": ".meta/example.go"
+    },
+    "anchor_rules": [
+      "Recreate every description key/value pair",
+      "Recreate every reimplements key/value pair, where they exist in problem-specifications",
+      "Preserve any other key/value pair"
+    ]
+  },
+  "expected_vs_actual": {
+    "tests_toml": {
+      "expected_entries": 7,
+      "actual_entries": 7,
+      "expected_exclusions": 0,
+      "actual_exclusions": 0,
+      "uuids": [
+        "4a1ded74-5d32-47fb-8ae5-321f51d06b5b",
+        "30d17269-83e9-4f82-a0d7-8ef9656d8dce",
+        "8dffa27d-a8ab-496d-80b3-2f21c77648b5",
+        "34e56ec1-d528-4a42-908e-020a4606ee60",
+        "93ffe989-bad2-48c4-878f-3acb1ce2611b",
+        "2cc2e76b-013a-433c-9486-1dbe29bf06e5",
+        "46c9fbcb-e464-455f-a718-049ea3c7400a"
+      ]
+    },
+    "regeneration": {
+      "regen1_returncode": 0,
+      "regen2_returncode": 0,
+      "repo_commit_header": "// Commit: 25c2ae5 build(deps): bump fast-uri from 3.1.0 to 3.1.2 (#2653)",
+      "regen1_commit_header": "// Commit: 46cb82c snapshot canonical-data",
+      "regen2_commit_header": "// Commit: c61cd59 snapshot canonical-data",
+      "diff_regen1_vs_regen2_lines": [],
+      "diff_regen1_vs_repo_lines": [],
+      "gen_package_test_stdout": "ok  \t_/Users/sabbir219/proj/go/gen\t0.100s",
+      "regen1_stdout": "[LOCAL] fetching relative-distance test data from canonical-data.json\n[LOCAL] source: /private/var/folders/b4/9x3t74kx4qn245f20v4b4f7h0000gn/T/r63-t002-regen1-kx8pzv0o/problem-specifications/exercises/relative-distance/canonical-data.json\n[LOCAL] reading tests.toml file from exercise directory /private/var/folders/b4/9x3t74kx4qn245f20v4b4f7h0000gn/T/r63-t002-regen1-kx8pzv0o/go/exercises/practice/relative-distance/.meta/tests.toml\ncollecting and filtering all test cases from the fetched test data\n > parsing cases for property degreeOfSeparation\n[SUCCESS] output: /private/var/folders/b4/9x3t74kx4qn245f20v4b4f7h0000gn/T/r63-t002-regen1-kx8pzv0o/go/exercises/practice/relative-distance/cases_test.go\n[SUCCESS] output: /private/var/folders/b4/9x3t74kx4qn245f20v4b4f7h0000gn/T/r63-t002-regen1-kx8pzv0o/go/exercises/practice/relative-distance/go.mod",
+      "regen1_stderr": "",
+      "regen2_stderr": ""
+    },
+    "go_test": {
+      "stub_command": "go test -count=1 ./...",
+      "stub_returncode": 1,
+      "stub_panic_detected": true,
+      "plain_command": "go test -count=1 ./...",
+      "plain_returncode": 0,
+      "plain_stdout": "ok  \trelativedistance\t0.350s",
+      "plain_stderr": "",
+      "json_command": "go test -json -count=1 ./...",
+      "json_returncode": 0,
+      "top_level_passed": [
+        "TestDegreeOfSeparation"
+      ],
+      "subtests_passed": [
+        "TestDegreeOfSeparation/Direct_parent-child_relation",
+        "TestDegreeOfSeparation/Sibling_relationship",
+        "TestDegreeOfSeparation/Two_degrees_of_separation,_grandchild",
+        "TestDegreeOfSeparation/Unrelated_individuals",
+        "TestDegreeOfSeparation/Complex_graph,_cousins",
+        "TestDegreeOfSeparation/Complex_graph,_no_shortcut,_far_removed_nephew",
+        "TestDegreeOfSeparation/Complex_graph,_some_shortcuts,_cross-down_and_cross-up,_cousins_several_times_removed,_with_unrelated_family_tree"
+      ],
+      "executed_case_count": 7,
+      "failed_tests": [],
+      "skipped_tests": []
+    },
+    "assertions_summary": {
+      "total": 33,
+      "passed": 33,
+      "failed": 0
+    },
+    "assertions": [
+      {
+        "name": "resolved_solution_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_example_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_test_0_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_test_1_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "exercise_gen_go_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_matches_canonical_count",
+        "expected": 7,
+        "actual": 7,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_zero_exclusions",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_no_redundant_include_true",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "anchor_description_pairs_match_canonical",
+        "expected": [],
+        "actual": [],
+        "passed": true
+      },
+      {
+        "name": "anchor_reimplements_pairs_match_canonical",
+        "expected": [],
+        "actual": [],
+        "passed": true
+      },
+      {
+        "name": "anchor_tests_toml_header_documents_rules",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_identifies_anchor_source",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_documents_repro_commands_and_ownership",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "regen_copy1_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "regen_copy2_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "two_regenerations_match_after_header_normalization",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "regenerated_matches_repo_cases_after_header_normalization",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "no_canonical_case_silently_dropped",
+        "expected": [],
+        "actual": [],
+        "passed": true
+      },
+      {
+        "name": "track_gen_package_tests_pass",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "scratch_copy_includes_dotfiles",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_exits_nonzero",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_reports_unimplemented",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "scratch_solution_substituted",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "go_test_plain_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "go_test_json_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "nonzero_executed_cases",
+        "expected": "> 0",
+        "actual": 7,
+        "passed": true
+      },
+      {
+        "name": "top_level_test_count",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "subtest_count",
+        "expected": 7,
+        "actual": 7,
+        "passed": true
+      },
+      {
+        "name": "zero_failed_or_skipped_tests",
+        "expected": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "actual": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "passed": true
+      },
+      {
+        "name": "all_canonical_subtests_passed",
+        "expected": [],
+        "actual": [],
+        "passed": true
+      },
+      {
+        "name": "exercise_working_tree_unchanged",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "git_exercise_dir_clean",
+        "expected": "",
+        "actual": "",
+        "passed": true
+      }
+    ]
+  },
+  "tool_versions": {
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "go": "go version go1.27.4 darwin/arm64",
+    "git_branch": "R63-T002",
+    "git_commit": "b66acde9076a566bd65fd004637432b939f09915",
+    "configlet": "4.0.3"
+  }
+}
