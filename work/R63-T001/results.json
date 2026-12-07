@@ -1,0 +1,412 @@
+{
+  "task": "R63-T001",
+  "exercise": "beer-song",
+  "status": "pass",
+  "inputs": {
+    "exercise_dir": "exercises/practice/beer-song",
+    "config_json": "exercises/practice/beer-song/.meta/config.json",
+    "tests_toml": "exercises/practice/beer-song/.meta/tests.toml",
+    "maintenance_doc": {
+      "path": "docs/maintenance/beer-song.md",
+      "exists": true
+    },
+    "resolved_paths": {
+      "solution": "beer_song.go",
+      "test": "beer_song_test.go",
+      "example": ".meta/example.go"
+    },
+    "selected_uuids": [
+      "5a02fd08-d336-4607-8006-246fe6fa9fb0",
+      "77299ca6-545e-4217-a9cc-606b342e0187",
+      "102cbca0-b197-40fd-b548-e99609b06428"
+    ]
+  },
+  "expected_vs_actual": {
+    "tests_toml": {
+      "expected_entries": 8,
+      "actual_entries": 8,
+      "expected_exclusions": 0,
+      "actual_exclusions": 0,
+      "uuids": [
+        "5a02fd08-d336-4607-8006-246fe6fa9fb0",
+        "77299ca6-545e-4217-a9cc-606b342e0187",
+        "102cbca0-b197-40fd-b548-e99609b06428",
+        "b8ef9fce-960e-4d85-a0c9-980a04ec1972",
+        "c59d4076-f671-4ee3-baaa-d4966801f90d",
+        "7e17c794-402d-4ca6-8f96-4d8f6ee1ec7e",
+        "949868e7-67e8-43d3-9bb4-69277fe020fb",
+        "bc220626-126c-4e72-8df4-fddfc0c3e458"
+      ]
+    },
+    "go_test": {
+      "stub_command": "go test -count=1 ./...",
+      "stub_returncode": 1,
+      "stub_panic_detected": true,
+      "plain_command": "go test -count=1 ./...",
+      "plain_returncode": 0,
+      "plain_stdout": "ok  \tbeer\t0.368s",
+      "plain_stderr": "",
+      "json_command": "go test -json -count=1 ./...",
+      "json_returncode": 0,
+      "top_level_passed": [
+        "TestBottlesVerse",
+        "TestSeveralVerses",
+        "TestEntireSong"
+      ],
+      "subtests_passed": [
+        "TestBottlesVerse/a_typical_verse",
+        "TestBottlesVerse/another_typical_verse",
+        "TestBottlesVerse/verse_2",
+        "TestBottlesVerse/verse_1",
+        "TestBottlesVerse/verse_0",
+        "TestBottlesVerse/invalid_verse",
+        "TestSeveralVerses/multiple_verses",
+        "TestSeveralVerses/a_different_set_of_verses",
+        "TestSeveralVerses/invalid_start",
+        "TestSeveralVerses/invalid_stop",
+        "TestSeveralVerses/start_less_than_stop"
+      ],
+      "failed_tests": [],
+      "skipped_tests": []
+    },
+    "assertions_summary": {
+      "total": 40,
+      "passed": 40,
+      "failed": 0
+    },
+    "assertions": [
+      {
+        "name": "resolved_solution_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_test_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_example_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_entry_count",
+        "expected": 8,
+        "actual": 8,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_exclusion_count",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_uuid_5a02fd08-d336-4607-8006-246fe6fa9fb0",
+        "expected": {
+          "present": true,
+          "included": true,
+          "description": "first generic verse",
+          "has_test_comment": true
+        },
+        "actual": {
+          "present": true,
+          "included": true,
+          "description": "first generic verse",
+          "has_test_comment": true
+        },
+        "passed": true
+      },
+      {
+        "name": "tests_toml_uuid_77299ca6-545e-4217-a9cc-606b342e0187",
+        "expected": {
+          "present": true,
+          "included": true,
+          "description": "last generic verse",
+          "has_test_comment": true
+        },
+        "actual": {
+          "present": true,
+          "included": true,
+          "description": "last generic verse",
+          "has_test_comment": true
+        },
+        "passed": true
+      },
+      {
+        "name": "tests_toml_uuid_102cbca0-b197-40fd-b548-e99609b06428",
+        "expected": {
+          "present": true,
+          "included": true,
+          "description": "verse with 2 bottles",
+          "has_test_comment": true
+        },
+        "actual": {
+          "present": true,
+          "included": true,
+          "description": "verse with 2 bottles",
+          "has_test_comment": true
+        },
+        "passed": true
+      },
+      {
+        "name": "no_gen_go_handwritten_contract",
+        "expected": false,
+        "actual": false,
+        "passed": true
+      },
+      {
+        "name": "5a02fd08-d336-4607-8006-246fe6fa9fb0_instructions_has_verse_99",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "5a02fd08-d336-4607-8006-246fe6fa9fb0_test_has_typical_verse_8",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "5a02fd08-d336-4607-8006-246fe6fa9fb0_test_has_entire_song_99_to_0",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "5a02fd08-d336-4607-8006-246fe6fa9fb0_example_song_calls_verses_99_0",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "5a02fd08-d336-4607-8006-246fe6fa9fb0_example_default_branch_sprintf",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "77299ca6-545e-4217-a9cc-606b342e0187_instructions_has_verse_3",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "77299ca6-545e-4217-a9cc-606b342e0187_test_has_another_typical_verse_3",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "77299ca6-545e-4217-a9cc-606b342e0187_example_default_handles_gt_2",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "102cbca0-b197-40fd-b548-e99609b06428_instructions_has_verse_2",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "102cbca0-b197-40fd-b548-e99609b06428_test_has_verse_2",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "102cbca0-b197-40fd-b548-e99609b06428_example_has_case_n_eq_2_singular_bottle",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_maps_5a02fd08-d336-4607-8006-246fe6fa9fb0",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_maps_77299ca6-545e-4217-a9cc-606b342e0187",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_maps_102cbca0-b197-40fd-b548-e99609b06428",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "scratch_copy_includes_dotfiles",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_exits_nonzero",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_reports_unimplemented",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "scratch_solution_substituted",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "go_test_plain_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "go_test_json_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "top_level_test_count",
+        "expected": 3,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "name": "subtest_count",
+        "expected": 11,
+        "actual": 11,
+        "passed": true
+      },
+      {
+        "name": "total_passed_test_events",
+        "expected": 14,
+        "actual": 14,
+        "passed": true
+      },
+      {
+        "name": "zero_failed_or_skipped_tests",
+        "expected": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "actual": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "passed": true
+      },
+      {
+        "name": "executed_5a02fd08-d336-4607-8006-246fe6fa9fb0_TestBottlesVerse/a_typical_verse",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "executed_5a02fd08-d336-4607-8006-246fe6fa9fb0_TestEntireSong",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "executed_77299ca6-545e-4217-a9cc-606b342e0187_TestBottlesVerse/another_typical_verse",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "executed_102cbca0-b197-40fd-b548-e99609b06428_TestBottlesVerse/verse_2",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "exercise_working_tree_unchanged",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "git_learner_and_reference_files_clean",
+        "expected": "",
+        "actual": "",
+        "passed": true
+      }
+    ]
+  },
+  "rationales": {
+    "5a02fd08-d336-4607-8006-246fe6fa9fb0": {
+      "canonical_description": "first generic verse",
+      "canonical_input": {
+        "startBottles": 99,
+        "takeDown": 1
+      },
+      "include_in_tests_toml": true,
+      "go_test_mapping": "Included in tests.toml (not excluded). Not tested standalone as Verse(99) in verseTestCases; TestBottlesVerse covers a generic plural verse via 'a typical verse' (Verse(8)), and TestEntireSong covers verse 99 via Song() -> Verses(99, 0).",
+      "go_operation": "In .meta/example.go, Song() calls Verses(99, 0), which loops from start=99 down to stop=0 calling Verse(i). For n=99 (and n=8), Verse(n) executes the default fmt.Sprintf(\"%d bottles of beer on the wall, %d bottles of beer.\\nTake one down and pass it around, %d bottles of beer on the wall.\\n\", n, n, n-1) branch.",
+      "verified_checks": {
+        "instructions_has_verse_99": true,
+        "test_has_typical_verse_8": true,
+        "test_has_entire_song_99_to_0": true,
+        "example_song_calls_verses_99_0": true,
+        "example_default_branch_sprintf": true
+      }
+    },
+    "77299ca6-545e-4217-a9cc-606b342e0187": {
+      "canonical_description": "last generic verse",
+      "canonical_input": {
+        "startBottles": 3,
+        "takeDown": 1
+      },
+      "include_in_tests_toml": true,
+      "go_test_mapping": "Included in tests.toml (not excluded). Directly tested in TestBottlesVerse by subtest 'another typical verse' (verse=3, expectedVerse=verse3).",
+      "go_operation": "In .meta/example.go, Verse(3) executes the default fmt.Sprintf(...) branch (since 3 > 2), producing plural '3 bottles' and '2 bottles'.",
+      "verified_checks": {
+        "instructions_has_verse_3": true,
+        "test_has_another_typical_verse_3": true,
+        "example_default_handles_gt_2": true
+      }
+    },
+    "102cbca0-b197-40fd-b548-e99609b06428": {
+      "canonical_description": "verse with 2 bottles",
+      "canonical_input": {
+        "startBottles": 2,
+        "takeDown": 1
+      },
+      "include_in_tests_toml": true,
+      "go_test_mapping": "Included in tests.toml (not excluded). Directly tested in TestBottlesVerse by subtest 'verse 2' (verse=2, expectedVerse=verse2).",
+      "go_operation": "In .meta/example.go, Verse(2) takes the dedicated `case n == 2:` branch to output singular '1 bottle' on the second line instead of '1 bottles'.",
+      "verified_checks": {
+        "instructions_has_verse_2": true,
+        "test_has_verse_2": true,
+        "example_has_case_n_eq_2_singular_bottle": true
+      }
+    }
+  },
+  "tool_versions": {
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "go": "go version go1.27.4 darwin/arm64",
+    "git_branch": "R63-T001",
+    "git_commit": "705305e983dbb26b16dbf26c34b3da20949dda75",
+    "configlet": "4.0.3"
+  }
+}

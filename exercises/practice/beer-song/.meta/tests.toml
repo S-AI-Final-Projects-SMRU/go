@@ -4,12 +4,15 @@
 
 [5a02fd08-d336-4607-8006-246fe6fa9fb0]
 description = "first generic verse"
+comment = "Generic plural verse behavior covered by TestBottlesVerse/a_typical_verse (Verse(8)); verse 99 covered by TestEntireSong (Song() -> Verses(99, 0) -> Verse(n) default fmt.Sprintf branch)."
 
 [77299ca6-545e-4217-a9cc-606b342e0187]
 description = "last generic verse"
+comment = "Covered directly by TestBottlesVerse/another_typical_verse (Verse(3) -> default fmt.Sprintf branch)."
 
 [102cbca0-b197-40fd-b548-e99609b06428]
 description = "verse with 2 bottles"
+comment = "Covered directly by TestBottlesVerse/verse_2 (Verse(2) -> case n == 2 branch for singular '1 bottle')."
 
 [b8ef9fce-960e-4d85-a0c9-980a04ec1972]
 description = "verse with 1 bottle"
