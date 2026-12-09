@@ -7,6 +7,11 @@ import (
 	"sort"
 )
 
+const (
+	pointsForWin  = 3
+	pointsForDraw = 1
+)
+
 type outcome int
 
 const (
@@ -22,11 +27,17 @@ type inputEntry struct {
 
 type teamResult struct {
 	team   string
-	played int
 	wins   int
 	draws  int
 	losses int
-	points int
+}
+
+func (r teamResult) played() int {
+	return r.wins + r.draws + r.losses
+}
+
+func (r teamResult) points() int {
+	return r.wins*pointsForWin + r.draws*pointsForDraw
 }
 
 func readInput(reader io.Reader) ([]inputEntry, error) {
@@ -66,44 +77,38 @@ func readInput(reader io.Reader) ([]inputEntry, error) {
 }
 
 func tallyEntries(entries []inputEntry) map[string]teamResult {
-	results := make(map[string]teamResult)
+	standingsByTeam := make(map[string]teamResult)
 	for _, entry := range entries {
 		for i := range 2 {
 			team := entry.teams[i]
-			outcome := entry.outcomes[i]
-			result, present := results[team]
-			if !present {
-				result.team = team
-				// The rest is 0, which is correct
-			}
-			switch outcome {
+			teamOutcome := entry.outcomes[i]
+			result := standingsByTeam[team]
+			result.team = team
+			switch teamOutcome {
 			case win:
 				result.wins++
-				result.points += 3
 			case draw:
 				result.draws++
-				result.points++
 			case loss:
 				result.losses++
 			}
-			result.played++
-			results[team] = result
+			standingsByTeam[team] = result
 		}
 	}
-	return results
+	return standingsByTeam
 }
 
-func report(writer io.Writer, resultMap map[string]teamResult) {
-	entries := make([]teamResult, 0, len(resultMap))
-	for _, entry := range resultMap {
-		entries = append(entries, entry)
+func report(writer io.Writer, standingsByTeam map[string]teamResult) {
+	standings := make([]teamResult, 0, len(standingsByTeam))
+	for _, teamStats := range standingsByTeam {
+		standings = append(standings, teamStats)
 	}
 
-	sort.Slice(entries, func(i, j int) bool {
-		a, b := entries[i], entries[j]
+	sort.Slice(standings, func(i, j int) bool {
+		a, b := standings[i], standings[j]
 		switch {
-		case a.points != b.points:
-			return a.points > b.points
+		case a.points() != b.points():
+			return a.points() > b.points()
 		case a.wins != b.wins:
 			return a.wins > b.wins
 		default:
@@ -112,9 +117,9 @@ func report(writer io.Writer, resultMap map[string]teamResult) {
 	})
 
 	fmt.Fprintf(writer, "Team                           | MP |  W |  D |  L |  P\n")
-	for _, entry := range entries {
+	for _, teamStats := range standings {
 		fmt.Fprintf(writer, "%-30s | %2d | %2d | %2d | %2d | %2d\n",
-			entry.team, entry.played, entry.wins, entry.draws, entry.losses, entry.points)
+			teamStats.team, teamStats.played(), teamStats.wins, teamStats.draws, teamStats.losses, teamStats.points())
 	}
 }
 
