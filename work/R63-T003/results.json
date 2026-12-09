@@ -1,0 +1,395 @@
+{
+  "task": "R63-T003",
+  "exercise": "affine-cipher",
+  "status": "pass",
+  "inputs": {
+    "exercise_dir": "exercises/practice/affine-cipher",
+    "config_json": "exercises/practice/affine-cipher/.meta/config.json",
+    "tests_toml": "exercises/practice/affine-cipher/.meta/tests.toml",
+    "docs": {
+      "maintenance_doc": {
+        "path": "docs/maintenance/affine-cipher.md",
+        "exists": true
+      },
+      "hints_doc": {
+        "path": "exercises/practice/affine-cipher/.docs/hints.md",
+        "exists": true
+      }
+    },
+    "resolved_paths": {
+      "solution": "affine_cipher.go",
+      "test": [
+        "affine_cipher_test.go",
+        "cases_test.go"
+      ],
+      "example": ".meta/example.go"
+    },
+    "mutant": {
+      "original_line": "if op == encode && accum != 0 && (accum%5) == 0 {",
+      "mutated_line": "if op == encode && accum != 0 && (accum%6) == 0 {",
+      "diff": [
+        "--- .meta/example.go",
+        "+++ mutant/affine_cipher.go",
+        "@@ -46,7 +46,7 @@",
+        " \t\t}",
+        " ",
+        " \t\t// if its encoding then write a space every 5 letters.",
+        "-\t\tif op == encode && accum != 0 && (accum%5) == 0 {",
+        "+\t\tif op == encode && accum != 0 && (accum%6) == 0 {",
+        " \t\t\toutput.WriteByte(' ')",
+        " \t\t}",
+        " \t\taccum++"
+      ],
+      "named_rejecting_existing_case": "TestEncode/encode_mindblowingly",
+      "minimal_boundary_passing_input": {
+        "phrase": "aaaaa",
+        "a": 1,
+        "b": 0,
+        "expected": "aaaaa"
+      },
+      "minimal_rejecting_input": {
+        "phrase": "aaaaaa",
+        "a": 1,
+        "b": 0,
+        "expected": "aaaaa a"
+      }
+    }
+  },
+  "expected_vs_actual": {
+    "tests_toml": {
+      "total_entries": 16,
+      "exclusion_count": 0,
+      "encode_entries": 9,
+      "decode_entries": 7,
+      "uuids": [
+        "2ee1d9af-1c43-416c-b41b-cefd7d4d2b2a",
+        "785bade9-e98b-4d4f-a5b0-087ba3d7de4b",
+        "2854851c-48fb-40d8-9bf6-8f192ed25054",
+        "bc0c1244-b544-49dd-9777-13a770be1bad",
+        "381a1a20-b74a-46ce-9277-3778625c9e27",
+        "6686f4e2-753b-47d4-9715-876fdc59029d",
+        "ae23d5bd-30a8-44b6-afbe-23c8c0c7faa3",
+        "c93a8a4d-426c-42ef-9610-76ded6f7ef57",
+        "0673638a-4375-40bd-871c-fb6a2c28effb",
+        "3f0ac7e2-ec0e-4a79-949e-95e414953438",
+        "241ee64d-5a47-4092-a5d7-7939d259e077",
+        "33fb16a1-765a-496f-907f-12e644837f5e",
+        "20bc9dce-c5ec-4db6-a3f1-845c776bcbf7",
+        "623e78c0-922d-49c5-8702-227a3e8eaf81",
+        "58fd5c2a-1fd9-4563-a80a-71cff200f26f",
+        "b004626f-c186-4af9-a3f4-58f74cdb86d5"
+      ]
+    },
+    "original": {
+      "stub_command": "go test -count=1 ./...",
+      "stub_returncode": 1,
+      "stub_panic_detected": true,
+      "plain_command": "go test -count=1 ./...",
+      "plain_returncode": 0,
+      "plain_stdout": "ok  \taffinecipher\t0.431s",
+      "plain_stderr": "",
+      "json_command": "go test -json -count=1 ./...",
+      "json_returncode": 0,
+      "top_level_passed": [
+        "TestEncode",
+        "TestDecode"
+      ],
+      "subtests_passed": [
+        "TestEncode/encode_yes",
+        "TestEncode/encode_no",
+        "TestEncode/encode_OMG",
+        "TestEncode/encode_O_M_G",
+        "TestEncode/encode_mindblowingly",
+        "TestEncode/encode_numbers",
+        "TestEncode/encode_deep_thought",
+        "TestEncode/encode_all_the_letters",
+        "TestEncode/encode_with_a_not_coprime_to_m",
+        "TestDecode/decode_exercism",
+        "TestDecode/decode_a_sentence",
+        "TestDecode/decode_numbers",
+        "TestDecode/decode_all_the_letters",
+        "TestDecode/decode_with_no_spaces_in_input",
+        "TestDecode/decode_with_too_many_spaces",
+        "TestDecode/decode_with_a_not_coprime_to_m"
+      ],
+      "executed_case_count": 16,
+      "failed_tests": [],
+      "skipped_tests": [],
+      "diagnostic_returncode": 0,
+      "diagnostic_passed": [
+        "TestMinimalDiagnosticBoundary5",
+        "TestMinimalDiagnosticRejecting6"
+      ],
+      "diagnostic_failed": []
+    },
+    "mutant": {
+      "plain_command": "go test -count=1 ./...",
+      "plain_returncode": 1,
+      "passed_tests": [
+        "TestEncode/encode_yes",
+        "TestEncode/encode_no",
+        "TestEncode/encode_OMG",
+        "TestEncode/encode_O_M_G",
+        "TestEncode/encode_with_a_not_coprime_to_m",
+        "TestDecode/decode_exercism",
+        "TestDecode/decode_a_sentence",
+        "TestDecode/decode_numbers",
+        "TestDecode/decode_all_the_letters",
+        "TestDecode/decode_with_no_spaces_in_input",
+        "TestDecode/decode_with_too_many_spaces",
+        "TestDecode/decode_with_a_not_coprime_to_m",
+        "TestDecode"
+      ],
+      "failed_tests": [
+        "TestEncode/encode_mindblowingly",
+        "TestEncode/encode_numbers",
+        "TestEncode/encode_deep_thought",
+        "TestEncode/encode_all_the_letters",
+        "TestEncode"
+      ],
+      "skipped_tests": [],
+      "diagnostic_returncode": 1,
+      "diagnostic_passed": [
+        "TestMinimalDiagnosticBoundary5"
+      ],
+      "diagnostic_failed": [
+        "TestMinimalDiagnosticRejecting6"
+      ]
+    },
+    "assertions_summary": {
+      "total": 30,
+      "passed": 30,
+      "failed": 0
+    },
+    "assertions": [
+      {
+        "name": "resolved_solution_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_example_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_test_0_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_test_1_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_entry_count",
+        "expected": 16,
+        "actual": 16,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_zero_exclusions",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_encode_and_decode_counts",
+        "expected": {
+          "encode": 9,
+          "decode": 7
+        },
+        "actual": {
+          "encode": 9,
+          "decode": 7
+        },
+        "passed": true
+      },
+      {
+        "name": "tests_toml_header_documents_anchors",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "hints_doc_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_covers_anchors_mutant_and_minimal_case",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "hints_doc_explains_contract_with_diagnostic_and_no_solution_leak",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "mutant_diff_is_single_semantic_change",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "scratch_copy_includes_dotfiles",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_exits_nonzero",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_reports_unimplemented",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "scratch_original_substituted",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "original_go_test_plain_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "original_go_test_json_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "original_nonzero_executed_cases",
+        "expected": "> 0",
+        "actual": 16,
+        "passed": true
+      },
+      {
+        "name": "original_top_level_test_count",
+        "expected": 2,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "name": "original_subtest_count",
+        "expected": 16,
+        "actual": 16,
+        "passed": true
+      },
+      {
+        "name": "original_zero_failed_or_skipped",
+        "expected": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "actual": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "passed": true
+      },
+      {
+        "name": "original_passes_minimal_diagnostic_tests",
+        "expected": {
+          "returncode": 0,
+          "passed": [
+            "TestMinimalDiagnosticBoundary5",
+            "TestMinimalDiagnosticRejecting6"
+          ]
+        },
+        "actual": {
+          "returncode": 0,
+          "passed": [
+            "TestMinimalDiagnosticBoundary5",
+            "TestMinimalDiagnosticRejecting6"
+          ],
+          "failed": []
+        },
+        "passed": true
+      },
+      {
+        "name": "mutant_exits_nonzero_against_existing_suite",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "mutant_rejected_by_named_existing_case",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "mutant_passes_short_encode_and_all_decode_cases",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "mutant_passes_5char_and_fails_6char_minimal_diagnostic",
+        "expected": {
+          "returncode_nonzero": true,
+          "passed": [
+            "TestMinimalDiagnosticBoundary5"
+          ],
+          "failed": [
+            "TestMinimalDiagnosticRejecting6"
+          ]
+        },
+        "actual": {
+          "returncode": 1,
+          "passed": [
+            "TestMinimalDiagnosticBoundary5"
+          ],
+          "failed": [
+            "TestMinimalDiagnosticRejecting6"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "name": "exercise_working_tree_unchanged",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "git_learner_tests_and_reference_clean",
+        "expected": "",
+        "actual": "",
+        "passed": true
+      }
+    ]
+  },
+  "tool_versions": {
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "go": "go version go1.27.4 darwin/arm64",
+    "git_branch": "R63-T003",
+    "git_commit": "b66acde9076a566bd65fd004637432b939f09915",
+    "configlet": "4.0.3"
+  }
+}
