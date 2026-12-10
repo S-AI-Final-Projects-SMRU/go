@@ -1,0 +1,373 @@
+{
+  "task": "R63-T005",
+  "exercise": "dnd-character",
+  "status": "pass",
+  "inputs": {
+    "exercise_dir": "exercises/practice/dnd-character",
+    "config_json": "exercises/practice/dnd-character/.meta/config.json",
+    "tests_toml": "exercises/practice/dnd-character/.meta/tests.toml",
+    "resolved_paths": {
+      "solution": "dnd_character.go",
+      "test": [
+        "dnd_character_test.go",
+        "cases_test.go"
+      ],
+      "example": ".meta/example.go"
+    },
+    "anchor_rules": [
+      "Recreate every description key/value pair",
+      "Recreate every reimplements key/value pair, where they exist in problem-specifications",
+      "Preserve any other key/value pair"
+    ],
+    "measured_domain_scales": [
+      "Modifier(score) for valid score in [3, 18] (0 die rolls)",
+      "Ability() (4 RollDice calls, drop lowest)",
+      "GenerateCharacter() (6 Ability calls = 24 RollDice calls + 1 Modifier)"
+    ]
+  },
+  "expected_vs_actual": {
+    "tests_toml": {
+      "total_entries": 20,
+      "exclusion_count": 1,
+      "excluded_uuids": [
+        "2ca77b9b-c099-46c3-a02c-0d0f68ffa0fe"
+      ],
+      "reimplements": {
+        "dca2b2ec-f729-4551-84b9-078876bb4808": "2ca77b9b-c099-46c3-a02c-0d0f68ffa0fe"
+      },
+      "enabled_canonical_entries": 19
+    },
+    "docs_and_example": {
+      "example_gofmt_clean": true,
+      "maintenance_doc": {
+        "path": "docs/maintenance/dnd-character.md",
+        "exists": true
+      }
+    },
+    "stub": {
+      "stub_command": "go test -count=1 ./...",
+      "stub_returncode": 1,
+      "stub_panic_detected": true,
+      "stub_process_wall_seconds": 0.413
+    },
+    "correctness": {
+      "plain_command": "go test -count=1 ./...",
+      "plain_returncode": 0,
+      "plain_stdout": "ok  \tdndcharacter\t0.048s",
+      "plain_process_wall_seconds": 0.17,
+      "json_command": "go test -json -count=1 ./...",
+      "json_returncode": 0,
+      "json_process_wall_seconds": 0.148,
+      "top_level_passed": [
+        "TestModifier",
+        "TestAbility",
+        "TestGenerateCharacter"
+      ],
+      "subtests_passed": [
+        "TestModifier/ability_modifier_for_score_3_is_-4",
+        "TestModifier/ability_modifier_for_score_4_is_-3",
+        "TestModifier/ability_modifier_for_score_5_is_-3",
+        "TestModifier/ability_modifier_for_score_6_is_-2",
+        "TestModifier/ability_modifier_for_score_7_is_-2",
+        "TestModifier/ability_modifier_for_score_8_is_-1",
+        "TestModifier/ability_modifier_for_score_9_is_-1",
+        "TestModifier/ability_modifier_for_score_10_is_0",
+        "TestModifier/ability_modifier_for_score_11_is_0",
+        "TestModifier/ability_modifier_for_score_12_is_+1",
+        "TestModifier/ability_modifier_for_score_13_is_+1",
+        "TestModifier/ability_modifier_for_score_14_is_+2",
+        "TestModifier/ability_modifier_for_score_15_is_+2",
+        "TestModifier/ability_modifier_for_score_16_is_+3",
+        "TestModifier/ability_modifier_for_score_17_is_+3",
+        "TestModifier/ability_modifier_for_score_18_is_+4"
+      ],
+      "executed_case_count": 19,
+      "failed_tests": [],
+      "skipped_tests": []
+    },
+    "fixed_operation_table": [
+      {
+        "domain_unit": "1 ability score (Modifier, score in [3, 18])",
+        "size_metric": "1 scalar score (0 die rolls)",
+        "loops": 0,
+        "roll_dice_calls": 0,
+        "slice_appends": 0,
+        "slices_min_comparisons": 0,
+        "arithmetic_and_conversions": "1 subtraction, 1 float64 div, 1 math.Floor, 1 int cast",
+        "time_bound": "O(1)",
+        "space_bound": "O(1) (0 heap allocs)"
+      },
+      {
+        "domain_unit": "1 ability roll (Ability, 4d6 drop lowest)",
+        "size_metric": "4 dice rolls -> top 3 summed",
+        "loops": "1 fixed loop (4 iterations)",
+        "roll_dice_calls": 4,
+        "slice_appends": 4,
+        "slices_min_comparisons": 3,
+        "arithmetic_and_conversions": "4 rand.Intn(6)+1 calls, 4 sums, 1 subtraction",
+        "time_bound": "O(1)",
+        "space_bound": "O(1) (4-int slice, capacity growth 1->2->4)"
+      },
+      {
+        "domain_unit": "1 full character (GenerateCharacter, 6 abilities + Hitpoints)",
+        "size_metric": "6 abilities = 24 dice rolls + 1 Modifier call",
+        "loops": "6 fixed Ability calls (24 RollDice iterations total)",
+        "roll_dice_calls": 24,
+        "slice_appends": 24,
+        "slices_min_comparisons": 18,
+        "arithmetic_and_conversions": "6 Ability evaluations + 1 Modifier + 1 addition (10 + mod)",
+        "time_bound": "O(1)",
+        "space_bound": "O(1) (7-field struct + 6 temporary 4-int slices)"
+      }
+    ],
+    "timings": {
+      "benchmark_command": "go test -run=^$ -bench=^BenchmarkDomain(Modifier|Ability|Character)$ -benchmem -benchtime=50ms -count=5 ./...",
+      "benchmark_returncode": 0,
+      "compile_and_process_total_wall_seconds": 1.187,
+      "in_process_domain_scales": {
+        "BenchmarkDomainModifier": {
+          "repetitions": 5,
+          "ns_per_op_samples": [
+            0.2286,
+            0.2263,
+            0.227,
+            0.2267,
+            0.2266
+          ],
+          "median_ns_per_op": 0.23,
+          "median_bytes_per_op": 0,
+          "median_allocs_per_op": 0
+        },
+        "BenchmarkDomainAbility": {
+          "repetitions": 5,
+          "ns_per_op_samples": [
+            32.16,
+            31.74,
+            31.65,
+            31.5,
+            31.58
+          ],
+          "median_ns_per_op": 31.65,
+          "median_bytes_per_op": 32,
+          "median_allocs_per_op": 1
+        },
+        "BenchmarkDomainCharacter": {
+          "repetitions": 5,
+          "ns_per_op_samples": [
+            194.0,
+            193.5,
+            195.1,
+            194.5,
+            194.9
+          ],
+          "median_ns_per_op": 194.5,
+          "median_bytes_per_op": 192,
+          "median_allocs_per_op": 6
+        }
+      },
+      "note": "median_ns_per_op measures in-process algorithm work inside Go's testing.B after compilation; compile_and_process_total_wall_seconds includes go build, binary startup, and 15 benchmark sub-runs."
+    },
+    "assertions_summary": {
+      "total": 29,
+      "passed": 29,
+      "failed": 0
+    },
+    "assertions": [
+      {
+        "name": "resolved_solution_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_example_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_test_0_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_test_1_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_entry_count",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_exclusion_matches_2ca77b9b",
+        "expected": [
+          "2ca77b9b-c099-46c3-a02c-0d0f68ffa0fe"
+        ],
+        "actual": [
+          "2ca77b9b-c099-46c3-a02c-0d0f68ffa0fe"
+        ],
+        "passed": true
+      },
+      {
+        "name": "tests_toml_reimplements_matches_dca2b2ec",
+        "expected": {
+          "dca2b2ec-f729-4551-84b9-078876bb4808": "2ca77b9b-c099-46c3-a02c-0d0f68ffa0fe"
+        },
+        "actual": {
+          "dca2b2ec-f729-4551-84b9-078876bb4808": "2ca77b9b-c099-46c3-a02c-0d0f68ffa0fe"
+        },
+        "passed": true
+      },
+      {
+        "name": "tests_toml_header_documents_anchors",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "example_go_has_complexity_invariant_comments",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "example_go_gofmt_clean",
+        "expected": "",
+        "actual": "",
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_covers_domain_bounds_timings_and_limits",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "scratch_copy_includes_dotfiles",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_exits_nonzero",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_reports_unimplemented",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "scratch_reference_substituted",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "go_test_plain_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "go_test_json_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "nonzero_executed_cases",
+        "expected": "> 0",
+        "actual": 19,
+        "passed": true
+      },
+      {
+        "name": "top_level_test_count",
+        "expected": 3,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "name": "modifier_subtest_count",
+        "expected": 16,
+        "actual": 16,
+        "passed": true
+      },
+      {
+        "name": "zero_failed_or_skipped",
+        "expected": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "actual": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "passed": true
+      },
+      {
+        "name": "correctness_verified_before_timing",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "domain_benchmarks_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "BenchmarkDomainModifier_five_repetitions_recorded",
+        "expected": 5,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "name": "BenchmarkDomainAbility_five_repetitions_recorded",
+        "expected": 5,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "name": "BenchmarkDomainCharacter_five_repetitions_recorded",
+        "expected": 5,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "name": "exercise_working_tree_unchanged_by_check",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "git_learner_tests_and_tests_toml_clean",
+        "expected": "",
+        "actual": "",
+        "passed": true
+      }
+    ]
+  },
+  "tool_versions": {
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "go": "go version go1.27.4 darwin/arm64",
+    "git_branch": "R63-T005",
+    "git_commit": "b66acde9076a566bd65fd004637432b939f09915",
+    "configlet": "4.0.3"
+  }
+}
