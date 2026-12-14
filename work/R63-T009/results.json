@@ -1,0 +1,320 @@
+{
+  "task": "R63-T009",
+  "exercise": "clock",
+  "status": "pass",
+  "inputs": {
+    "exercise_dir": "exercises/practice/clock",
+    "config_json": "exercises/practice/clock/.meta/config.json",
+    "tests_toml": "exercises/practice/clock/.meta/tests.toml",
+    "runner": "tools/course_checks/r63-t009.py",
+    "maintenance_doc": "docs/maintenance/clock.md",
+    "resolved_paths": {
+      "solution": [
+        "clock.go"
+      ],
+      "test": [
+        "clock_test.go",
+        "cases_test.go"
+      ],
+      "example": [
+        ".meta/example.go"
+      ],
+      "editor": []
+    }
+  },
+  "expected_vs_actual": {
+    "tests_toml": {
+      "total_entries": 52,
+      "exclusion_count": 0
+    },
+    "runs": {
+      "stub": {
+        "returncode": 1,
+        "failure_reason": "tests_failed",
+        "temp_dir_cleaned": true,
+        "hashes_identical": true
+      },
+      "real_reference": {
+        "command": "go test -count=1 ./...",
+        "returncode": 0,
+        "plain_stdout": "ok clock 0.388s",
+        "executed_case_count": 68,
+        "top_level_passed": [
+          "TestAddMinutes",
+          "TestAddMinutesStringless",
+          "TestCompareClocks",
+          "TestCreateClock",
+          "TestSubtractMinutes",
+          "TestSubtractMinutesStringless"
+        ],
+        "subtest_counts_by_top": {
+          "TestCreateClock": 20,
+          "TestAddMinutes": 8,
+          "TestSubtractMinutes": 8,
+          "TestAddMinutesStringless": 8,
+          "TestSubtractMinutesStringless": 8,
+          "TestCompareClocks": 16
+        },
+        "dotfiles_copied": true,
+        "temp_dir_cleaned": true,
+        "hashes_identical": true,
+        "learner_hashes": {
+          "clock.go": {
+            "before": "1850e6b3d18a637871eab142a814233bc75ed91ae8a95bdde9bb6a695c1cc67e",
+            "after": "1850e6b3d18a637871eab142a814233bc75ed91ae8a95bdde9bb6a695c1cc67e"
+          },
+          "clock_test.go": {
+            "before": "61b95a0d7d2f5d212e0df1ba3c95779eddf882851d88dee166593d7f0a875b57",
+            "after": "61b95a0d7d2f5d212e0df1ba3c95779eddf882851d88dee166593d7f0a875b57"
+          },
+          "cases_test.go": {
+            "before": "4cc50f1c82d83dd73fb917afe516c751d82ab9adce950cd98f987c74b616311a",
+            "after": "4cc50f1c82d83dd73fb917afe516c751d82ab9adce950cd98f987c74b616311a"
+          }
+        }
+      },
+      "deliberately_failing_reference": {
+        "returncode": 1,
+        "failure_reason": "tests_failed",
+        "failed_test_count": 42,
+        "temp_dir_cleaned": true,
+        "hashes_identical": true
+      },
+      "empty_test_selection": {
+        "filter": "^$",
+        "returncode": 1,
+        "raw_go_returncode": 0,
+        "failure_reason": "zero_tests_executed",
+        "executed_case_count": 0,
+        "temp_dir_cleaned": true,
+        "hashes_identical": true
+      },
+      "interrupted_sigint": {
+        "returncode": 130,
+        "saw_scratch_dir": true,
+        "temp_dir_cleaned": true,
+        "hashes_identical": true
+      }
+    },
+    "assertions_summary": {
+      "total": 27,
+      "passed": 27,
+      "failed": 0
+    },
+    "assertions": [
+      {
+        "name": "resolved_paths_from_config_json",
+        "expected": {
+          "solution": [
+            "clock.go"
+          ],
+          "test": [
+            "clock_test.go",
+            "cases_test.go"
+          ],
+          "example": [
+            ".meta/example.go"
+          ],
+          "editor": []
+        },
+        "actual": {
+          "solution": [
+            "clock.go"
+          ],
+          "test": [
+            "clock_test.go",
+            "cases_test.go"
+          ],
+          "example": [
+            ".meta/example.go"
+          ],
+          "editor": []
+        },
+        "passed": true
+      },
+      {
+        "name": "tests_toml_entry_count",
+        "expected": 52,
+        "actual": 52,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_zero_exclusions",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_header_comment_present",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "all_52_canonical_descriptions_in_cases_test",
+        "expected": 52,
+        "actual": 52,
+        "passed": true
+      },
+      {
+        "name": "stub_run_exits_nonzero",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_run_temp_cleaned_and_hashes_identical",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "real_ref_returncode_zero",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "real_ref_status_pass",
+        "expected": "pass",
+        "actual": "pass",
+        "passed": true
+      },
+      {
+        "name": "real_ref_dotfiles_copied_and_temp_cleaned",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "real_ref_top_level_test_count_6",
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "name": "real_ref_executed_case_count_68",
+        "expected": 68,
+        "actual": 68,
+        "passed": true
+      },
+      {
+        "name": "real_ref_subtest_breakdown",
+        "expected": {
+          "TestCreateClock": 20,
+          "TestAddMinutes": 8,
+          "TestSubtractMinutes": 8,
+          "TestAddMinutesStringless": 8,
+          "TestSubtractMinutesStringless": 8,
+          "TestCompareClocks": 16
+        },
+        "actual": {
+          "TestCreateClock": 20,
+          "TestAddMinutes": 8,
+          "TestSubtractMinutes": 8,
+          "TestAddMinutesStringless": 8,
+          "TestSubtractMinutesStringless": 8,
+          "TestCompareClocks": 16
+        },
+        "passed": true
+      },
+      {
+        "name": "real_ref_zero_failed_or_skipped",
+        "expected": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "actual": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "passed": true
+      },
+      {
+        "name": "real_ref_learner_hashes_identical",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "deliberate_failing_ref_exits_nonzero",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "deliberate_failing_ref_reports_tests_failed",
+        "expected": "tests_failed",
+        "actual": "tests_failed",
+        "passed": true
+      },
+      {
+        "name": "deliberate_failing_ref_learner_hashes_identical",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "empty_selection_exits_nonzero",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "empty_selection_detects_zero_tests",
+        "expected": "zero_tests_executed",
+        "actual": "zero_tests_executed",
+        "passed": true
+      },
+      {
+        "name": "empty_selection_learner_hashes_identical",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "interrupted_run_exits_nonzero",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "interrupted_run_saw_and_cleaned_temp_dir",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "interrupted_run_learner_hashes_identical",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_documents_command_and_tools",
+        "expected": [],
+        "actual": [],
+        "passed": true
+      },
+      {
+        "name": "git_exercise_files_clean",
+        "expected": "",
+        "actual": "",
+        "passed": true
+      }
+    ]
+  },
+  "tool_versions": {
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "go": "go version go1.27.4 darwin/arm64",
+    "git_branch": "R63-T009",
+    "git_commit": "b66acde9076a566bd65fd004637432b939f09915",
+    "configlet": "4.0.3"
+  }
+}
