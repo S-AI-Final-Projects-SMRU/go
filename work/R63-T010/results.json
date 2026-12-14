@@ -1,0 +1,897 @@
+{
+  "task": "R63-T010",
+  "exercise": "binary-search",
+  "status": "pass",
+  "inputs": {
+    "exercise_dir": "exercises/practice/binary-search",
+    "config_json": "exercises/practice/binary-search/.meta/config.json",
+    "tests_toml": "exercises/practice/binary-search/.meta/tests.toml",
+    "hints_doc": "exercises/practice/binary-search/.docs/hints.md",
+    "maintenance_doc": "docs/maintenance/binary-search.md",
+    "resolved_paths": {
+      "solution": [
+        "binary_search.go"
+      ],
+      "test": [
+        "binary_search_test.go",
+        "cases_test.go"
+      ],
+      "example": [
+        ".meta/example.go"
+      ],
+      "editor": []
+    },
+    "decision_table": [
+      {
+        "description": "finds a value in an array with one element",
+        "condition": "single element equals key",
+        "input_list": [
+          6
+        ],
+        "input_key": 6,
+        "expected": 0,
+        "canonical_err": ""
+      },
+      {
+        "description": "finds a value in the middle of an array",
+        "condition": "initial midpoint matches key",
+        "input_list": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          9,
+          11
+        ],
+        "input_key": 6,
+        "expected": 3,
+        "canonical_err": ""
+      },
+      {
+        "description": "finds a value at the beginning of an array",
+        "condition": "leftmost element matches key",
+        "input_list": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          9,
+          11
+        ],
+        "input_key": 1,
+        "expected": 0,
+        "canonical_err": ""
+      },
+      {
+        "description": "finds a value at the end of an array",
+        "condition": "rightmost element matches key",
+        "input_list": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          9,
+          11
+        ],
+        "input_key": 11,
+        "expected": 6,
+        "canonical_err": ""
+      },
+      {
+        "description": "finds a value in an array of odd length",
+        "condition": "odd-length ascending slice with present key",
+        "input_list": [
+          1,
+          3,
+          5,
+          8,
+          13,
+          21,
+          34,
+          55,
+          89,
+          144,
+          233,
+          377,
+          634
+        ],
+        "input_key": 144,
+        "expected": 9,
+        "canonical_err": ""
+      },
+      {
+        "description": "finds a value in an array of even length",
+        "condition": "even-length ascending slice with present key",
+        "input_list": [
+          1,
+          3,
+          5,
+          8,
+          13,
+          21,
+          34,
+          55,
+          89,
+          144,
+          233,
+          377
+        ],
+        "input_key": 21,
+        "expected": 5,
+        "canonical_err": ""
+      },
+      {
+        "description": "identifies that a value is not included in the array",
+        "condition": "absent key inside min..max bounds",
+        "input_list": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          9,
+          11
+        ],
+        "input_key": 7,
+        "expected": -1,
+        "canonical_err": "value not in array"
+      },
+      {
+        "description": "a value smaller than the array's smallest value is not found",
+        "condition": "key smaller than list[0]",
+        "input_list": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          9,
+          11
+        ],
+        "input_key": 0,
+        "expected": -1,
+        "canonical_err": "value not in array"
+      },
+      {
+        "description": "a value larger than the array's largest value is not found",
+        "condition": "key larger than list[len-1]",
+        "input_list": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          9,
+          11
+        ],
+        "input_key": 13,
+        "expected": -1,
+        "canonical_err": "value not in array"
+      },
+      {
+        "description": "nothing is found in an empty array",
+        "condition": "empty slice (len == 0)",
+        "input_list": [],
+        "input_key": 1,
+        "expected": -1,
+        "canonical_err": "value not in array"
+      },
+      {
+        "description": "nothing is found when the left and right bounds cross",
+        "condition": "bounds cross (left > right)",
+        "input_list": [
+          1,
+          2
+        ],
+        "input_key": 0,
+        "expected": -1,
+        "canonical_err": "value not in array"
+      }
+    ],
+    "outside_contract_probes": [
+      {
+        "name": "unsorted_slice",
+        "go_list_expr": "[]int{3, 1, 2}",
+        "input_key": 3,
+        "expected_reference_observation": -1,
+        "contract_note": "Unsorted input violates precondition; spec imposes no sort/coercion or error."
+      },
+      {
+        "name": "duplicate_values",
+        "go_list_expr": "[]int{1, 2, 2, 2, 3}",
+        "input_key": 2,
+        "expected_reference_observation": 2,
+        "contract_note": "Tie-breaking among duplicate indices is unspecified by the contract."
+      },
+      {
+        "name": "nil_slice",
+        "go_list_expr": "[]int(nil)",
+        "input_key": 1,
+        "expected_reference_observation": -1,
+        "contract_note": "nil slice has len == 0 and evaluates identically to []int{}."
+      }
+    ]
+  },
+  "expected_vs_actual": {
+    "tests_toml": {
+      "total_entries": 11,
+      "exclusion_count": 0,
+      "descriptions": [
+        "finds a value in an array with one element",
+        "finds a value in the middle of an array",
+        "finds a value at the beginning of an array",
+        "finds a value at the end of an array",
+        "finds a value in an array of odd length",
+        "finds a value in an array of even length",
+        "identifies that a value is not included in the array",
+        "a value smaller than the array's smallest value is not found",
+        "a value larger than the array's largest value is not found",
+        "nothing is found in an empty array",
+        "nothing is found when the left and right bounds cross"
+      ]
+    },
+    "stub": {
+      "command": "go test -count=1 ./...",
+      "returncode": 1,
+      "panic_detected": true
+    },
+    "reference": {
+      "plain_command": "go test -count=1 ./...",
+      "plain_returncode": 0,
+      "plain_stdout": "ok binarysearch 0.566s",
+      "json_command": "go test -json -count=1 ./...",
+      "json_returncode": 0,
+      "top_level_passed": [
+        "TestSearchInts"
+      ],
+      "subtests_passed": [
+        "TestSearchInts/finds_a_value_in_an_array_with_one_element",
+        "TestSearchInts/finds_a_value_in_the_middle_of_an_array",
+        "TestSearchInts/finds_a_value_at_the_beginning_of_an_array",
+        "TestSearchInts/finds_a_value_at_the_end_of_an_array",
+        "TestSearchInts/finds_a_value_in_an_array_of_odd_length",
+        "TestSearchInts/finds_a_value_in_an_array_of_even_length",
+        "TestSearchInts/identifies_that_a_value_is_not_included_in_the_array",
+        "TestSearchInts/a_value_smaller_than_the_array's_smallest_value_is_not_found",
+        "TestSearchInts/a_value_larger_than_the_array's_largest_value_is_not_found",
+        "TestSearchInts/nothing_is_found_in_an_empty_array",
+        "TestSearchInts/nothing_is_found_when_the_left_and_right_bounds_cross"
+      ],
+      "executed_case_count": 11,
+      "failed_tests": [],
+      "skipped_tests": []
+    },
+    "contract_reproduction": {
+      "probe_returncode": 0,
+      "canonical_results": [
+        {
+          "description": "finds a value in an array with one element",
+          "expected": 0,
+          "actual": 0,
+          "matched": true
+        },
+        {
+          "description": "finds a value in the middle of an array",
+          "expected": 3,
+          "actual": 3,
+          "matched": true
+        },
+        {
+          "description": "finds a value at the beginning of an array",
+          "expected": 0,
+          "actual": 0,
+          "matched": true
+        },
+        {
+          "description": "finds a value at the end of an array",
+          "expected": 6,
+          "actual": 6,
+          "matched": true
+        },
+        {
+          "description": "finds a value in an array of odd length",
+          "expected": 9,
+          "actual": 9,
+          "matched": true
+        },
+        {
+          "description": "finds a value in an array of even length",
+          "expected": 5,
+          "actual": 5,
+          "matched": true
+        },
+        {
+          "description": "identifies that a value is not included in the array",
+          "expected": -1,
+          "actual": -1,
+          "matched": true
+        },
+        {
+          "description": "a value smaller than the array's smallest value is not found",
+          "expected": -1,
+          "actual": -1,
+          "matched": true
+        },
+        {
+          "description": "a value larger than the array's largest value is not found",
+          "expected": -1,
+          "actual": -1,
+          "matched": true
+        },
+        {
+          "description": "nothing is found in an empty array",
+          "expected": -1,
+          "actual": -1,
+          "matched": true
+        },
+        {
+          "description": "nothing is found when the left and right bounds cross",
+          "expected": -1,
+          "actual": -1,
+          "matched": true
+        }
+      ],
+      "outside_contract_results": [
+        {
+          "probe": "unsorted_slice",
+          "expected_observation": -1,
+          "actual_observation": -1,
+          "matched": true
+        },
+        {
+          "probe": "duplicate_values",
+          "expected_observation": 2,
+          "actual_observation": 2,
+          "matched": true
+        },
+        {
+          "probe": "nil_slice",
+          "expected_observation": -1,
+          "actual_observation": -1,
+          "matched": true
+        }
+      ]
+    },
+    "assertions_summary": {
+      "total": 23,
+      "passed": 23,
+      "failed": 0
+    },
+    "assertions": [
+      {
+        "name": "resolved_config_paths",
+        "expected": {
+          "solution": [
+            "binary_search.go"
+          ],
+          "test": [
+            "binary_search_test.go",
+            "cases_test.go"
+          ],
+          "example": [
+            ".meta/example.go"
+          ],
+          "editor": []
+        },
+        "actual": {
+          "solution": [
+            "binary_search.go"
+          ],
+          "test": [
+            "binary_search_test.go",
+            "cases_test.go"
+          ],
+          "example": [
+            ".meta/example.go"
+          ],
+          "editor": []
+        },
+        "passed": true
+      },
+      {
+        "name": "tests_toml_entry_count",
+        "expected": 11,
+        "actual": 11,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_zero_exclusions",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_header_comment_present",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "decision_table_matches_tests_toml_descriptions",
+        "expected": [
+          "finds a value in an array with one element",
+          "finds a value in the middle of an array",
+          "finds a value at the beginning of an array",
+          "finds a value at the end of an array",
+          "finds a value in an array of odd length",
+          "finds a value in an array of even length",
+          "identifies that a value is not included in the array",
+          "a value smaller than the array's smallest value is not found",
+          "a value larger than the array's largest value is not found",
+          "nothing is found in an empty array",
+          "nothing is found when the left and right bounds cross"
+        ],
+        "actual": [
+          "finds a value in an array with one element",
+          "finds a value in the middle of an array",
+          "finds a value at the beginning of an array",
+          "finds a value at the end of an array",
+          "finds a value in an array of odd length",
+          "finds a value in an array of even length",
+          "identifies that a value is not included in the array",
+          "a value smaller than the array's smallest value is not found",
+          "a value larger than the array's largest value is not found",
+          "nothing is found in an empty array",
+          "nothing is found when the left and right bounds cross"
+        ],
+        "passed": true
+      },
+      {
+        "name": "decision_table_matches_exact_cases_test_inputs_and_outcomes",
+        "expected": [
+          {
+            "description": "finds a value in an array with one element",
+            "input_list": [
+              6
+            ],
+            "input_key": 6,
+            "expected": 0,
+            "canonical_err": ""
+          },
+          {
+            "description": "finds a value in the middle of an array",
+            "input_list": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              9,
+              11
+            ],
+            "input_key": 6,
+            "expected": 3,
+            "canonical_err": ""
+          },
+          {
+            "description": "finds a value at the beginning of an array",
+            "input_list": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              9,
+              11
+            ],
+            "input_key": 1,
+            "expected": 0,
+            "canonical_err": ""
+          },
+          {
+            "description": "finds a value at the end of an array",
+            "input_list": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              9,
+              11
+            ],
+            "input_key": 11,
+            "expected": 6,
+            "canonical_err": ""
+          },
+          {
+            "description": "finds a value in an array of odd length",
+            "input_list": [
+              1,
+              3,
+              5,
+              8,
+              13,
+              21,
+              34,
+              55,
+              89,
+              144,
+              233,
+              377,
+              634
+            ],
+            "input_key": 144,
+            "expected": 9,
+            "canonical_err": ""
+          },
+          {
+            "description": "finds a value in an array of even length",
+            "input_list": [
+              1,
+              3,
+              5,
+              8,
+              13,
+              21,
+              34,
+              55,
+              89,
+              144,
+              233,
+              377
+            ],
+            "input_key": 21,
+            "expected": 5,
+            "canonical_err": ""
+          },
+          {
+            "description": "identifies that a value is not included in the array",
+            "input_list": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              9,
+              11
+            ],
+            "input_key": 7,
+            "expected": -1,
+            "canonical_err": "value not in array"
+          },
+          {
+            "description": "a value smaller than the array's smallest value is not found",
+            "input_list": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              9,
+              11
+            ],
+            "input_key": 0,
+            "expected": -1,
+            "canonical_err": "value not in array"
+          },
+          {
+            "description": "a value larger than the array's largest value is not found",
+            "input_list": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              9,
+              11
+            ],
+            "input_key": 13,
+            "expected": -1,
+            "canonical_err": "value not in array"
+          },
+          {
+            "description": "nothing is found in an empty array",
+            "input_list": [],
+            "input_key": 1,
+            "expected": -1,
+            "canonical_err": "value not in array"
+          },
+          {
+            "description": "nothing is found when the left and right bounds cross",
+            "input_list": [
+              1,
+              2
+            ],
+            "input_key": 0,
+            "expected": -1,
+            "canonical_err": "value not in array"
+          }
+        ],
+        "actual": [
+          {
+            "description": "finds a value in an array with one element",
+            "input_list": [
+              6
+            ],
+            "input_key": 6,
+            "expected": 0,
+            "canonical_err": ""
+          },
+          {
+            "description": "finds a value in the middle of an array",
+            "input_list": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              9,
+              11
+            ],
+            "input_key": 6,
+            "expected": 3,
+            "canonical_err": ""
+          },
+          {
+            "description": "finds a value at the beginning of an array",
+            "input_list": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              9,
+              11
+            ],
+            "input_key": 1,
+            "expected": 0,
+            "canonical_err": ""
+          },
+          {
+            "description": "finds a value at the end of an array",
+            "input_list": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              9,
+              11
+            ],
+            "input_key": 11,
+            "expected": 6,
+            "canonical_err": ""
+          },
+          {
+            "description": "finds a value in an array of odd length",
+            "input_list": [
+              1,
+              3,
+              5,
+              8,
+              13,
+              21,
+              34,
+              55,
+              89,
+              144,
+              233,
+              377,
+              634
+            ],
+            "input_key": 144,
+            "expected": 9,
+            "canonical_err": ""
+          },
+          {
+            "description": "finds a value in an array of even length",
+            "input_list": [
+              1,
+              3,
+              5,
+              8,
+              13,
+              21,
+              34,
+              55,
+              89,
+              144,
+              233,
+              377
+            ],
+            "input_key": 21,
+            "expected": 5,
+            "canonical_err": ""
+          },
+          {
+            "description": "identifies that a value is not included in the array",
+            "input_list": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              9,
+              11
+            ],
+            "input_key": 7,
+            "expected": -1,
+            "canonical_err": "value not in array"
+          },
+          {
+            "description": "a value smaller than the array's smallest value is not found",
+            "input_list": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              9,
+              11
+            ],
+            "input_key": 0,
+            "expected": -1,
+            "canonical_err": "value not in array"
+          },
+          {
+            "description": "a value larger than the array's largest value is not found",
+            "input_list": [
+              1,
+              3,
+              4,
+              6,
+              8,
+              9,
+              11
+            ],
+            "input_key": 13,
+            "expected": -1,
+            "canonical_err": "value not in array"
+          },
+          {
+            "description": "nothing is found in an empty array",
+            "input_list": [],
+            "input_key": 1,
+            "expected": -1,
+            "canonical_err": "value not in array"
+          },
+          {
+            "description": "nothing is found when the left and right bounds cross",
+            "input_list": [
+              1,
+              2
+            ],
+            "input_key": 0,
+            "expected": -1,
+            "canonical_err": "value not in array"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "name": "hints_doc_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "hints_doc_covers_all_11_cases_and_contract",
+        "expected": {
+          "missing": [],
+          "contract": true
+        },
+        "actual": {
+          "missing": [],
+          "contract": true
+        },
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_covers_all_11_cases_and_contract",
+        "expected": {
+          "missing": [],
+          "contract": true
+        },
+        "actual": {
+          "missing": [],
+          "contract": true
+        },
+        "passed": true
+      },
+      {
+        "name": "scratch_copy_includes_dotfiles",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_exits_nonzero",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_reports_unimplemented",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "scratch_reference_substituted",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "go_test_plain_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "go_test_json_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "nonzero_executed_cases",
+        "expected": 11,
+        "actual": 11,
+        "passed": true
+      },
+      {
+        "name": "top_level_test_passes",
+        "expected": [
+          "TestSearchInts"
+        ],
+        "actual": [
+          "TestSearchInts"
+        ],
+        "passed": true
+      },
+      {
+        "name": "zero_failed_or_skipped",
+        "expected": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "actual": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "passed": true
+      },
+      {
+        "name": "canonical_decision_table_reproduced_in_scratch",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "outside_contract_probes_reproduced_in_scratch",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "exercise_working_tree_unchanged_by_check",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_tests_reference_and_instructions_clean_in_git",
+        "expected": "",
+        "actual": "",
+        "passed": true
+      }
+    ]
+  },
+  "tool_versions": {
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "go": "go version go1.27.4 darwin/arm64",
+    "git_branch": "R63-T010",
+    "git_commit": "b66acde9076a566bd65fd004637432b939f09915",
+    "configlet": "4.0.3"
+  }
+}
