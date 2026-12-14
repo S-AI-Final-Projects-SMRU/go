@@ -1,0 +1,353 @@
+{
+  "task": "R63-T008",
+  "exercise": "spiral-matrix",
+  "status": "pass",
+  "inputs": {
+    "exercise_dir": "exercises/practice/spiral-matrix",
+    "config_json": "exercises/practice/spiral-matrix/.meta/config.json",
+    "tests_toml": "exercises/practice/spiral-matrix/.meta/tests.toml",
+    "course_checker": "tools/course_checks/r63-t008.py",
+    "maintenance_doc": "docs/maintenance/spiral-matrix.md",
+    "resolved_paths": {
+      "solution": [
+        "spiral_matrix.go"
+      ],
+      "test": [
+        "spiral_matrix_test.go",
+        "cases_test.go"
+      ],
+      "example": [
+        ".meta/example.go"
+      ],
+      "editor": []
+    }
+  },
+  "expected_vs_actual": {
+    "real_metadata_check": {
+      "status": "pass",
+      "exercise_dir": "/Users/sabbir219/proj/go/exercises/practice/spiral-matrix",
+      "config_path": ".meta/config.json",
+      "declared_files": {
+        "solution": [
+          "spiral_matrix.go"
+        ],
+        "test": [
+          "spiral_matrix_test.go",
+          "cases_test.go"
+        ],
+        "example": [
+          ".meta/example.go"
+        ],
+        "editor": []
+      },
+      "resolved_relative_paths": {
+        "solution": [
+          "spiral_matrix.go"
+        ],
+        "test": [
+          "spiral_matrix_test.go",
+          "cases_test.go"
+        ],
+        "example": [
+          ".meta/example.go"
+        ],
+        "editor": []
+      },
+      "resolved_absolute_paths": {
+        "solution": [
+          "/Users/sabbir219/proj/go/exercises/practice/spiral-matrix/spiral_matrix.go"
+        ],
+        "test": [
+          "/Users/sabbir219/proj/go/exercises/practice/spiral-matrix/spiral_matrix_test.go",
+          "/Users/sabbir219/proj/go/exercises/practice/spiral-matrix/cases_test.go"
+        ],
+        "example": [
+          "/Users/sabbir219/proj/go/exercises/practice/spiral-matrix/.meta/example.go"
+        ],
+        "editor": []
+      }
+    },
+    "invalid_metadata_fixtures": [
+      {
+        "fixture": "missing_reference",
+        "expected_code": "missing_declared_file",
+        "expected_role": "example",
+        "actual_code": "missing_declared_file",
+        "actual_role": "example",
+        "actual_message": "files.example entry '.meta/missing_example.go' does not exist at /private/var/folders/b4/9x3t74kx4qn245f20v4b4f7h0000gn/T/tmpvsnx3sse/spiral-matrix/.meta/missing_example.go",
+        "cli_returncode": 1,
+        "cli_error_code": "missing_declared_file",
+        "cli_error_role": "example",
+        "passed": true
+      },
+      {
+        "fixture": "missing_test",
+        "expected_code": "missing_declared_file",
+        "expected_role": "test",
+        "actual_code": "missing_declared_file",
+        "actual_role": "test",
+        "actual_message": "files.test entry 'missing_cases_test.go' does not exist at /private/var/folders/b4/9x3t74kx4qn245f20v4b4f7h0000gn/T/tmpvjrfh2ra/spiral-matrix/missing_cases_test.go",
+        "cli_returncode": 1,
+        "cli_error_code": "missing_declared_file",
+        "cli_error_role": "test",
+        "passed": true
+      },
+      {
+        "fixture": "outside_exercise_path",
+        "expected_code": "parent_traversal",
+        "expected_role": "solution",
+        "actual_code": "parent_traversal",
+        "actual_role": "solution",
+        "actual_message": "files.solution entry '../outside.go' uses disallowed parent traversal ('..')",
+        "cli_returncode": 1,
+        "cli_error_code": "parent_traversal",
+        "cli_error_role": "solution",
+        "passed": true
+      }
+    ],
+    "tests_toml": {
+      "total_entries": 6,
+      "exclusion_count": 0,
+      "uuids": [
+        "8f584201-b446-4bc9-b132-811c8edd9040",
+        "e40ae5f3-e2c9-4639-8116-8a119d632ab2",
+        "cf05e42d-eb78-4098-a36e-cdaf0991bc48",
+        "1c475667-c896-4c23-82e2-e033929de939",
+        "05ccbc48-d891-44f5-9137-f4ce462a759d",
+        "f4d2165b-1738-4e0c-bed0-c459045ae50d"
+      ],
+      "descriptions": [
+        "empty spiral",
+        "trivial spiral",
+        "spiral of size 2",
+        "spiral of size 3",
+        "spiral of size 4",
+        "spiral of size 5"
+      ]
+    },
+    "stub": {
+      "command": "go test -count=1 ./...",
+      "returncode": 1,
+      "panic_detected": true
+    },
+    "reference": {
+      "plain_command": "go test -count=1 ./...",
+      "plain_returncode": 0,
+      "plain_stdout": "ok spiralmatrix 0.582s",
+      "json_command": "go test -json -count=1 ./...",
+      "json_returncode": 0,
+      "top_level_passed": [
+        "TestSpiralMatrix"
+      ],
+      "subtests_passed": [
+        "TestSpiralMatrix/empty_spiral",
+        "TestSpiralMatrix/trivial_spiral",
+        "TestSpiralMatrix/spiral_of_size_2",
+        "TestSpiralMatrix/spiral_of_size_3",
+        "TestSpiralMatrix/spiral_of_size_4",
+        "TestSpiralMatrix/spiral_of_size_5"
+      ],
+      "executed_case_count": 6,
+      "failed_tests": [],
+      "skipped_tests": []
+    },
+    "assertions_summary": {
+      "total": 25,
+      "passed": 25,
+      "failed": 0
+    },
+    "assertions": [
+      {
+        "name": "real_metadata_passes",
+        "expected": "pass",
+        "actual": "pass",
+        "passed": true
+      },
+      {
+        "name": "real_metadata_cli_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "config_declares_expected_solution_test_example_editor",
+        "expected": {
+          "solution": [
+            "spiral_matrix.go"
+          ],
+          "test": [
+            "spiral_matrix_test.go",
+            "cases_test.go"
+          ],
+          "example": [
+            ".meta/example.go"
+          ],
+          "editor": []
+        },
+        "actual": {
+          "solution": [
+            "spiral_matrix.go"
+          ],
+          "test": [
+            "spiral_matrix_test.go",
+            "cases_test.go"
+          ],
+          "example": [
+            ".meta/example.go"
+          ],
+          "editor": []
+        },
+        "passed": true
+      },
+      {
+        "name": "invalid_fixture_missing_reference_fails",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "invalid_fixture_missing_test_fails",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "invalid_fixture_outside_exercise_fails",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "invalid_editor_traversal_rejected",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "invalid_symlink_escape_rejected",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_entry_count",
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_zero_exclusions",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_header_comment_present",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "all_canonical_descriptions_present_in_cases_test",
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_maps_files_and_runners",
+        "expected": [],
+        "actual": [],
+        "passed": true
+      },
+      {
+        "name": "scratch_copy_includes_dotfiles",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_exits_nonzero",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_reports_unimplemented",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "scratch_reference_substituted",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "go_test_plain_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "go_test_json_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "nonzero_executed_cases",
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "name": "top_level_test_passes",
+        "expected": [
+          "TestSpiralMatrix"
+        ],
+        "actual": [
+          "TestSpiralMatrix"
+        ],
+        "passed": true
+      },
+      {
+        "name": "zero_failed_or_skipped",
+        "expected": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "actual": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "passed": true
+      },
+      {
+        "name": "exercise_working_tree_unchanged_by_check",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "git_exercise_files_clean",
+        "expected": "",
+        "actual": "",
+        "passed": true
+      }
+    ]
+  },
+  "tool_versions": {
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "go": "go version go1.27.4 darwin/arm64",
+    "git_branch": "R63-T008",
+    "git_commit": "b66acde9076a566bd65fd004637432b939f09915",
+    "configlet": "4.0.3"
+  }
+}
