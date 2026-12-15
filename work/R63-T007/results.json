@@ -1,0 +1,318 @@
+{
+  "task": "R63-T007",
+  "exercise": "series",
+  "status": "pass",
+  "inputs": {
+    "exercise_dir": "exercises/practice/series",
+    "config_json": "exercises/practice/series/.meta/config.json",
+    "tests_toml": "exercises/practice/series/.meta/tests.toml",
+    "resolved_paths": {
+      "solution": "series.go",
+      "test": [
+        "first_test.go",
+        "series_test.go",
+        "cases_test.go"
+      ],
+      "example": ".meta/example.go"
+    },
+    "selected_construct": "rune versus byte handling (len(s) and s[i:n])",
+    "micro_example_inputs": [
+      "49142",
+      "\u2460\u2461\u2462"
+    ]
+  },
+  "expected_vs_actual": {
+    "tests_toml": {
+      "total_entries": 11,
+      "exclusion_count": 0,
+      "uuids": [
+        "7ae7a46a-d992-4c2a-9c15-a112d125ebad",
+        "3143b71d-f6a5-4221-aeae-619f906244d2",
+        "dbb68ff5-76c5-4ccd-895a-93dbec6d5805",
+        "19bbea47-c987-4e11-a7d1-e103442adf86",
+        "8e17148d-ba0a-4007-a07f-d7f87015d84c",
+        "bd5b085e-f612-4f81-97a8-6314258278b0",
+        "6d235d85-46cf-4fae-9955-14b6efef27cd",
+        "d7957455-346d-4e47-8e4b-87ed1564c6d7",
+        "d34004ad-8765-4c09-8ba1-ada8ce776806",
+        "10ab822d-8410-470a-a85d-23fbeb549e54",
+        "c7ed0812-0e4b-4bf3-99c4-28cbbfc246a2"
+      ]
+    },
+    "micro_examples": {
+      "hints_doc": "exercises/practice/series/.docs/hints.md",
+      "maintenance_doc": "docs/maintenance/series.md",
+      "micro_example_expected": [
+        "5 491 true",
+        "9 \"\\xe2\\x91\" false",
+        "3 \u2460\u2461 true"
+      ],
+      "micro_example_actual": [
+        "5 491 true",
+        "9 \"\\xe2\\x91\" false",
+        "3 \u2460\u2461 true"
+      ],
+      "hint_output_annotations": [
+        "5 491 true",
+        "9 \"\\xe2\\x91\" false",
+        "3 \u2460\u2461 true"
+      ]
+    },
+    "stub": {
+      "stub_command": "go test -count=1 ./...",
+      "stub_returncode": 1,
+      "stub_panic_detected": true
+    },
+    "reference": {
+      "plain_command": "go test -count=1 ./...",
+      "plain_returncode": 0,
+      "plain_stdout": "ok  \tseries\t0.050s",
+      "json_command": "go test -json -count=1 ./...",
+      "json_returncode": 0,
+      "top_level_passed": [
+        "TestUnsafeFirst",
+        "TestAll"
+      ],
+      "subtests_passed": [
+        "TestUnsafeFirst/slices_of_one_from_one",
+        "TestUnsafeFirst/slices_of_one_from_two",
+        "TestUnsafeFirst/slices_of_two",
+        "TestUnsafeFirst/slices_of_two_overlap",
+        "TestUnsafeFirst/slices_can_include_duplicates",
+        "TestUnsafeFirst/slices_of_a_long_series",
+        "TestAll/slices_of_one_from_one",
+        "TestAll/slices_of_one_from_two",
+        "TestAll/slices_of_two",
+        "TestAll/slices_of_two_overlap",
+        "TestAll/slices_can_include_duplicates",
+        "TestAll/slices_of_a_long_series",
+        "TestAll/slice_length_is_too_large",
+        "TestAll/slice_length_is_way_too_large",
+        "TestAll/slice_length_cannot_be_zero",
+        "TestAll/slice_length_cannot_be_negative",
+        "TestAll/empty_series_is_invalid"
+      ],
+      "executed_case_count": 17,
+      "failed_tests": [],
+      "skipped_tests": []
+    },
+    "assertions_summary": {
+      "total": 29,
+      "passed": 29,
+      "failed": 0
+    },
+    "assertions": [
+      {
+        "name": "resolved_solution_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_example_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_test_0_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_test_1_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_test_2_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_entry_count",
+        "expected": 11,
+        "actual": 11,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_zero_exclusions",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_header_documents_anchors",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "byte_slicing_construct_present_in_reference",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "hints_doc_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "hints_doc_explains_construct_examples_and_no_solution_leak",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_explains_construct_and_pitfall",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "hints_doc_contains_three_output_lines",
+        "expected": 3,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "name": "micro_examples_go_run_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "micro_example_outputs_match_expected",
+        "expected": [
+          "5 491 true",
+          "9 \"\\xe2\\x91\" false",
+          "3 \u2460\u2461 true"
+        ],
+        "actual": [
+          "5 491 true",
+          "9 \"\\xe2\\x91\" false",
+          "3 \u2460\u2461 true"
+        ],
+        "passed": true
+      },
+      {
+        "name": "micro_example_outputs_agree_with_published_hint",
+        "expected": [
+          "5 491 true",
+          "9 \"\\xe2\\x91\" false",
+          "3 \u2460\u2461 true"
+        ],
+        "actual": [
+          "5 491 true",
+          "9 \"\\xe2\\x91\" false",
+          "3 \u2460\u2461 true"
+        ],
+        "passed": true
+      },
+      {
+        "name": "scratch_copy_includes_dotfiles",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_exits_nonzero",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_reports_unimplemented",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "scratch_reference_substituted",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "go_test_plain_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "go_test_json_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "nonzero_executed_cases",
+        "expected": "> 0",
+        "actual": 17,
+        "passed": true
+      },
+      {
+        "name": "top_level_test_count",
+        "expected": 2,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "name": "subtest_counts_match_6_and_11",
+        "expected": {
+          "TestUnsafeFirst": 6,
+          "TestAll": 11,
+          "total": 17
+        },
+        "actual": {
+          "TestUnsafeFirst": 6,
+          "TestAll": 11,
+          "total": 17
+        },
+        "passed": true
+      },
+      {
+        "name": "zero_failed_or_skipped",
+        "expected": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "actual": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "passed": true
+      },
+      {
+        "name": "exercise_working_tree_unchanged_by_check",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "git_learner_tests_and_reference_clean",
+        "expected": "",
+        "actual": "",
+        "passed": true
+      }
+    ]
+  },
+  "tool_versions": {
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "go": "go version go1.27.4 darwin/arm64",
+    "git_branch": "R63-T007",
+    "git_commit": "b66acde9076a566bd65fd004637432b939f09915",
+    "configlet": "4.0.3"
+  }
+}
