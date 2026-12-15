@@ -1,0 +1,425 @@
+{
+  "task": "R63-T006",
+  "exercise": "parallel-letter-frequency",
+  "status": "pass",
+  "inputs": {
+    "exercise_dir": "exercises/practice/parallel-letter-frequency",
+    "config_json": "exercises/practice/parallel-letter-frequency/.meta/config.json",
+    "tests_toml": "exercises/practice/parallel-letter-frequency/.meta/tests.toml",
+    "named_excerpt": "s the result of forty years underground! Allow me to indulge my fancy. You see, gentlemen, reason is an excellent thing,\nthere",
+    "docs": {
+      "hints_doc": "exercises/practice/parallel-letter-frequency/.docs/hints.md",
+      "maintenance_doc": "docs/maintenance/parallel-letter-frequency.md",
+      "alternative_source": "work/R63-T006/inputs/alternative.go"
+    },
+    "resolved_paths": {
+      "solution": "parallel_letter_frequency.go",
+      "test": [
+        "parallel_letter_frequency_test.go",
+        "cases_test.go"
+      ],
+      "example": ".meta/example.go"
+    }
+  },
+  "expected_vs_actual": {
+    "tests_toml": {
+      "total_entries": 13,
+      "exclusion_count": 0,
+      "uuids": [
+        "c054d642-c1fa-4234-8007-9339f2337886",
+        "818031be-49dc-4675-b2f9-c4047f638a2a",
+        "c0b81d1b-940d-4cea-9f49-8445c69c17ae",
+        "708ff1e0-f14a-43fd-adb5-e76750dcf108",
+        "1b5c28bb-4619-4c9d-8db9-a4bb9c3bdca0",
+        "6366e2b8-b84c-4334-a047-03a00a656d63",
+        "92ebcbb0-9181-4421-a784-f6f5aa79f75b",
+        "bc5f4203-00ce-4acc-a5fa-f7b865376fd9",
+        "68032b8b-346b-4389-a380-e397618f6831",
+        "aa9f97ac-3961-4af1-88e7-6efed1bfddfd",
+        "7b1da046-701b-41fc-813e-dcfb5ee51813",
+        "4727f020-df62-4dcf-99b2-a6e58319cb4f",
+        "adf8e57b-8e54-4483-b6b8-8b32c115884c"
+      ]
+    },
+    "stub": {
+      "stub_command": "go test -count=1 ./...",
+      "stub_returncode": 1,
+      "stub_panic_detected": true
+    },
+    "reference": {
+      "plain_command": "go test -count=1 ./...",
+      "plain_returncode": 0,
+      "plain_stdout": "ok  \tparallelletterfrequency\t0.473s",
+      "json_command": "go test -json -count=1 ./...",
+      "json_returncode": 0,
+      "race_returncode": null,
+      "top_level_passed": [
+        "TestCalculateFrequencies"
+      ],
+      "subtests_passed": [
+        "TestCalculateFrequencies/no_texts",
+        "TestCalculateFrequencies/one_text_with_one_letter",
+        "TestCalculateFrequencies/one_text_with_multiple_letters",
+        "TestCalculateFrequencies/two_texts_with_one_letter",
+        "TestCalculateFrequencies/two_texts_with_multiple_letters",
+        "TestCalculateFrequencies/ignore_letter_casing",
+        "TestCalculateFrequencies/ignore_whitespace",
+        "TestCalculateFrequencies/ignore_punctuation",
+        "TestCalculateFrequencies/ignore_numbers",
+        "TestCalculateFrequencies/Unicode_letters",
+        "TestCalculateFrequencies/combination_of_lower-_and_uppercase_letters,_punctuation_and_white_space",
+        "TestCalculateFrequencies/large_texts",
+        "TestCalculateFrequencies/many_small_texts"
+      ],
+      "executed_case_count": 13,
+      "failed_tests": [],
+      "skipped_tests": [],
+      "benchmark": {
+        "repetitions": 3,
+        "ns_per_op_samples": [
+          89805.0,
+          73299.0,
+          71726.0
+        ],
+        "median_ns_per_op": 73299.0,
+        "median_bytes_per_op": 39454,
+        "median_allocs_per_op": 363
+      }
+    },
+    "alternative": {
+      "plain_command": "go test -count=1 ./...",
+      "plain_returncode": 0,
+      "plain_stdout": "ok  \tparallelletterfrequency\t0.418s",
+      "json_command": "go test -json -count=1 ./...",
+      "json_returncode": 0,
+      "race_returncode": 0,
+      "top_level_passed": [
+        "TestCalculateFrequencies"
+      ],
+      "subtests_passed": [
+        "TestCalculateFrequencies/no_texts",
+        "TestCalculateFrequencies/one_text_with_one_letter",
+        "TestCalculateFrequencies/one_text_with_multiple_letters",
+        "TestCalculateFrequencies/two_texts_with_one_letter",
+        "TestCalculateFrequencies/two_texts_with_multiple_letters",
+        "TestCalculateFrequencies/ignore_letter_casing",
+        "TestCalculateFrequencies/ignore_whitespace",
+        "TestCalculateFrequencies/ignore_punctuation",
+        "TestCalculateFrequencies/ignore_numbers",
+        "TestCalculateFrequencies/Unicode_letters",
+        "TestCalculateFrequencies/combination_of_lower-_and_uppercase_letters,_punctuation_and_white_space",
+        "TestCalculateFrequencies/large_texts",
+        "TestCalculateFrequencies/many_small_texts"
+      ],
+      "executed_case_count": 13,
+      "failed_tests": [],
+      "skipped_tests": [],
+      "benchmark": {
+        "repetitions": 3,
+        "ns_per_op_samples": [
+          55002.0,
+          48987.0,
+          48149.0
+        ],
+        "median_ns_per_op": 48987.0,
+        "median_bytes_per_op": 9259,
+        "median_allocs_per_op": 68
+      }
+    },
+    "identical_outputs_count": 13,
+    "assertions_summary": {
+      "total": 38,
+      "passed": 38,
+      "failed": 0
+    },
+    "assertions": [
+      {
+        "name": "resolved_solution_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_example_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_test_0_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "resolved_test_1_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_entry_count",
+        "expected": 13,
+        "actual": 13,
+        "passed": true
+      },
+      {
+        "name": "tests_toml_zero_exclusions",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "cases_test_contains_named_forty_years_excerpt",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "alternative_uses_distinct_control_flow_and_representation",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "alternative_gofmt_clean",
+        "expected": "",
+        "actual": "",
+        "passed": true
+      },
+      {
+        "name": "hints_doc_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_exists",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "hints_doc_has_worked_example_tradeoff_and_no_solution_leak",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "maintenance_doc_compares_both_implementations",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "scratch_copy_includes_dotfiles",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_exits_nonzero",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "stub_unmodified_reports_unimplemented",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "reference_scratch_substituted",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "reference_go_test_plain_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "reference_go_test_json_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "reference_nonzero_executed_cases",
+        "expected": "> 0",
+        "actual": 13,
+        "passed": true
+      },
+      {
+        "name": "reference_top_level_and_subtest_counts",
+        "expected": {
+          "top_level": 1,
+          "subtests": 13
+        },
+        "actual": {
+          "top_level": 1,
+          "subtests": 13
+        },
+        "passed": true
+      },
+      {
+        "name": "reference_large_texts_subtest_passed",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "reference_zero_failed_or_skipped",
+        "expected": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "actual": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "passed": true
+      },
+      {
+        "name": "reference_probe_verified_all_13_and_named_excerpt",
+        "expected": {
+          "returncode": 0,
+          "count": 13,
+          "has_excerpt": true
+        },
+        "actual": {
+          "returncode": 0,
+          "count": 13,
+          "has_excerpt": true
+        },
+        "passed": true
+      },
+      {
+        "name": "reference_benchmark_recorded",
+        "expected": {
+          "returncode": 0,
+          "samples": 3
+        },
+        "actual": {
+          "returncode": 0,
+          "samples": 3
+        },
+        "passed": true
+      },
+      {
+        "name": "alternative_scratch_substituted",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "alternative_go_test_plain_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "alternative_go_test_json_returncode",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "alternative_nonzero_executed_cases",
+        "expected": "> 0",
+        "actual": 13,
+        "passed": true
+      },
+      {
+        "name": "alternative_top_level_and_subtest_counts",
+        "expected": {
+          "top_level": 1,
+          "subtests": 13
+        },
+        "actual": {
+          "top_level": 1,
+          "subtests": 13
+        },
+        "passed": true
+      },
+      {
+        "name": "alternative_large_texts_subtest_passed",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "alternative_zero_failed_or_skipped",
+        "expected": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "actual": {
+          "failed": 0,
+          "skipped": 0
+        },
+        "passed": true
+      },
+      {
+        "name": "alternative_go_test_race_passed",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "alternative_probe_verified_all_13_and_named_excerpt",
+        "expected": {
+          "returncode": 0,
+          "count": 13,
+          "has_excerpt": true
+        },
+        "actual": {
+          "returncode": 0,
+          "count": 13,
+          "has_excerpt": true
+        },
+        "passed": true
+      },
+      {
+        "name": "alternative_benchmark_recorded",
+        "expected": {
+          "returncode": 0,
+          "samples": 3
+        },
+        "actual": {
+          "returncode": 0,
+          "samples": 3
+        },
+        "passed": true
+      },
+      {
+        "name": "reference_and_alternative_agree_on_all_13_cases",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "exercise_working_tree_unchanged_by_check",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "name": "git_learner_tests_and_reference_clean",
+        "expected": "",
+        "actual": "",
+        "passed": true
+      }
+    ]
+  },
+  "tool_versions": {
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "go": "go version go1.27.4 darwin/arm64",
+    "git_branch": "R63-T006",
+    "git_commit": "b66acde9076a566bd65fd004637432b939f09915",
+    "configlet": "4.0.3"
+  }
+}
